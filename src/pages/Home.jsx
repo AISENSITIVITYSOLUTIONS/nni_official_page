@@ -12,6 +12,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../i18n/language'
 import AutomationEngine from '../components/home/AutomationEngine'
 import AiToday from '../components/home/AiToday'
+import ProductShowcase from '../components/home/ProductShowcase'
 
 const homeCopy = {
   es: {
@@ -214,6 +215,8 @@ export default function Home() {
           <AutomationEngine language={language} />
         </motion.div>
       </section>
+
+      <ProductShowcase language={language} />
 
       <AiToday language={language} />
 
