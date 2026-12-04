@@ -1324,3 +1324,120 @@ p {
 .site-header .brand .nni-badge {
   margin-right: 2px;
 }
+
+/* Menú compacto en celular y tableta */
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 0;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .site-header .language-switcher {
+    position: static;
+    margin-left: auto;
+  }
+
+  .menu-toggle {
+    order: 4;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(143, 176, 255, 0.22);
+    border-radius: 12px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid #8fb0ff;
+    outline-offset: 2px;
+  }
+
+  .site-header .main-nav {
+    order: 5;
+    display: none;
+    width: 100%;
+    max-height: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 8px 0 4px;
+    border-top: 1px solid rgba(143, 176, 255, 0.12);
+  }
+
+  .site-header.is-open .main-nav {
+    display: flex;
+  }
+
+  .site-header .nav-link {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
+
+  .site-header .nav-link-cta {
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .home-hero {
+    padding-top: 130px;
+  }
+
+  .page {
+    padding-top: 130px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header .brand .nni-badge {
+    --size: 42px !important;
+  }
+
+  .brand-copy strong {
+    font-size: 0.86rem;
+  }
+
+  .home-hero {
+    padding-top: 112px;
+  }
+
+  .page {
+    padding-top: 112px;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header .brand {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .site-header .brand-copy strong {
+    line-height: 1.15;
+  }
+
+  .site-header .language-switcher {
+    margin-left: 0;
+  }
+
+  .site-header .language-button {
+    min-width: 30px;
+    min-height: 30px;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-header .brand-copy strong {
+    font-size: 0.78rem;
+  }
+}

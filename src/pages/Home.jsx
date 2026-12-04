@@ -1,18 +1,11 @@
-import {
-  ArrowRight,
-  BarChart3,
-  BrainCircuit,
-  LineChart,
-  Network,
-  ShieldCheck,
-  Workflow,
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../i18n/language'
 import AutomationEngine from '../components/home/AutomationEngine'
 import AiToday from '../components/home/AiToday'
 import ProductShowcase from '../components/home/ProductShowcase'
+import '../components/home/HomeClosing.css'
 
 const homeCopy = {
   es: {
@@ -24,67 +17,28 @@ const homeCopy = {
     primary: 'Ver productos',
     secondary: 'Agendar demostración',
     proof: ['Atención 24/7 con IA', 'Procesos sin captura manual', 'Datos en tiempo real'],
-    panelAria: 'Capacidades de Neural Network Initiative',
-    panelStatus: 'NNI intelligence layer',
-    signals: [
-      ['IA aplicada', 'Modelos, asistentes y clasificación inteligente', BrainCircuit],
-      ['Datos accionables', 'Indicadores, análisis y tableros ejecutivos', LineChart],
-      ['Procesos conectados', 'Automatización, trazabilidad y operación', Network],
+    manifestoAria: 'Nuestra visión',
+    manifesto: [
+      'Tu equipo no nació para copiar y pegar.',
+      'Ni para contestar la misma pregunta cien veces.',
+      'Ni para cuadrar hojas de cálculo a medianoche.',
+      'Deja lo repetitivo a la IA. Recupera tu tiempo.',
     ],
-    introEyebrow: 'Qué hacemos',
-    introTitle: 'Diseñamos inteligencia institucional, no solo herramientas digitales.',
-    introText:
-      'Acompañamos a organizaciones que necesitan transformar información dispersa en decisiones, servicios y productos verificables. Combinamos investigación aplicada, diseño de experiencia, ciencia de datos, desarrollo web e inteligencia artificial con una mirada sobria, práctica y responsable.',
-    solutionsEyebrow: 'Soluciones principales',
-    solutionsTitle: 'Capacidades para pasar del dato al criterio operativo.',
-    solutions: [
-      {
-        icon: BrainCircuit,
-        title: 'Modelos de IA aplicados',
-        text: 'Diseñamos soluciones que clasifican, predicen, recomiendan y priorizan información institucional con criterios verificables.',
-      },
-      {
-        icon: Workflow,
-        title: 'Automatización de procesos',
-        text: 'Convertimos flujos dispersos en procesos más claros, trazables y medibles para equipos que necesitan operar mejor.',
-      },
-      {
-        icon: BarChart3,
-        title: 'Dashboards estratégicos',
-        text: 'Integramos datos, indicadores y visualizaciones para leer riesgos, desempeño y oportunidades en tiempo real.',
-      },
-      {
-        icon: ShieldCheck,
-        title: 'Seguridad y trazabilidad',
-        text: 'Desarrollamos experiencias de acceso, identidad y control con capas de validación documental, biométrica y operativa.',
-      },
-    ],
-    audiencesEyebrow: 'Para quién trabajamos',
-    audiencesTitle: 'Equipos que necesitan reputación, precisión y ejecución.',
-    audiences: [
-      'Gobiernos y áreas públicas',
-      'Empresas y unidades de innovación',
-      'Universidades y centros de investigación',
-      'Organizaciones sociales y proyectos con impacto',
-    ],
-    casesEyebrow: 'Casos de uso',
-    cases: [
-      'Tableros de incidencia delictiva y análisis territorial.',
-      'Sistemas de inventario, ventas y administración cotidiana.',
-      'Portafolios digitales para reputación artística y profesional.',
-      'Prototipos de acceso seguro, QR e identidad institucional.',
-    ],
-    methodEyebrow: 'Metodología',
-    methodTitle: 'Del diagnóstico al producto verificable.',
+    methodEyebrow: 'Cómo trabajamos',
+    methodTitle: 'De la tarea repetitiva a la automatización, en cuatro pasos.',
     method: [
-      'Diagnóstico del problema y del flujo de datos.',
-      'Prototipo funcional con narrativa visual clara.',
-      'Validación técnica, editorial y operativa.',
-      'Publicación, capacitación y mejora continua.',
+      ['Diagnóstico', 'Identificamos qué tareas consumen más horas y dónde la IA genera más valor.'],
+      ['Prototipo', 'Construimos una versión funcional con tus datos reales para que la veas trabajar.'],
+      ['Implementación', 'Conectamos el producto a tus canales, sistemas y equipo, con seguridad y trazabilidad.'],
+      ['Mejora continua', 'Medimos resultados, capacitamos a tu equipo y ajustamos el modelo con el uso.'],
     ],
-    ctaEyebrow: 'Conversación inicial',
-    ctaTitle: 'Cuéntanos qué decisión, proceso o producto necesita inteligencia aplicada.',
-    cta: 'Agendar consulta',
+    audiencesEyebrow: 'Para',
+    audiences: ['Empresas y comercios', 'Gobiernos y áreas públicas', 'Universidades', 'Organizaciones sociales'],
+    ctaEyebrow: 'Empecemos',
+    ctaTitle: '¿Qué tarea repetitiva quieres dejar de hacer?',
+    ctaLead: 'Cuéntanos en una conversación de 30 minutos y te mostramos cómo se vería automatizada.',
+    cta: 'Agendar demostración',
+    ctaSecondary: 'Ver productos',
   },
   en: {
     heroEyebrow: 'Artificial intelligence applied to business',
@@ -95,67 +49,28 @@ const homeCopy = {
     primary: 'See products',
     secondary: 'Book a demo',
     proof: ['24/7 AI customer service', 'No manual data entry', 'Real-time data'],
-    panelAria: 'Neural Network Initiative capabilities',
-    panelStatus: 'NNI intelligence layer',
-    signals: [
-      ['Applied AI', 'Models, assistants and intelligent classification', BrainCircuit],
-      ['Actionable data', 'Indicators, analysis and executive dashboards', LineChart],
-      ['Connected processes', 'Automation, traceability and operations', Network],
+    manifestoAria: 'Our vision',
+    manifesto: [
+      'Your team was not born to copy and paste.',
+      'Nor to answer the same question a hundred times.',
+      'Nor to reconcile spreadsheets at midnight.',
+      'Leave the repetitive to AI. Get your time back.',
     ],
-    introEyebrow: 'What we do',
-    introTitle: 'We design institutional intelligence, not just digital tools.',
-    introText:
-      'We support organizations that need to turn dispersed information into verifiable decisions, services and products. We combine applied research, experience design, data science, web development and artificial intelligence with a sober, practical and responsible approach.',
-    solutionsEyebrow: 'Core solutions',
-    solutionsTitle: 'Capabilities that turn data into operational judgment.',
-    solutions: [
-      {
-        icon: BrainCircuit,
-        title: 'Applied AI models',
-        text: 'We design solutions that classify, predict, recommend and prioritize institutional information with verifiable criteria.',
-      },
-      {
-        icon: Workflow,
-        title: 'Process automation',
-        text: 'We turn fragmented workflows into clearer, traceable and measurable processes for teams that need to operate better.',
-      },
-      {
-        icon: BarChart3,
-        title: 'Strategic dashboards',
-        text: 'We integrate data, indicators and visualizations to read risks, performance and opportunities in real time.',
-      },
-      {
-        icon: ShieldCheck,
-        title: 'Security and traceability',
-        text: 'We develop access, identity and control experiences with documentary, biometric and operational validation layers.',
-      },
-    ],
-    audiencesEyebrow: 'Who we work with',
-    audiencesTitle: 'Teams that need reputation, precision and execution.',
-    audiences: [
-      'Governments and public agencies',
-      'Companies and innovation units',
-      'Universities and research centers',
-      'Social organizations and impact projects',
-    ],
-    casesEyebrow: 'Use cases',
-    cases: [
-      'Crime incidence dashboards and territorial analysis.',
-      'Inventory, sales and daily administration systems.',
-      'Digital portfolios for artistic and professional reputation.',
-      'Secure access, QR and institutional identity prototypes.',
-    ],
-    methodEyebrow: 'Method',
-    methodTitle: 'From diagnosis to verifiable product.',
+    methodEyebrow: 'How we work',
+    methodTitle: 'From repetitive task to automation, in four steps.',
     method: [
-      'Problem and data-flow diagnosis.',
-      'Functional prototype with a clear visual narrative.',
-      'Technical, editorial and operational validation.',
-      'Launch, training and continuous improvement.',
+      ['Assessment', 'We identify which tasks consume the most hours and where AI adds the most value.'],
+      ['Prototype', 'We build a working version with your real data so you can see it in action.'],
+      ['Implementation', 'We connect the product to your channels, systems and team, securely and traceably.'],
+      ['Continuous improvement', 'We measure results, train your team and tune the model with use.'],
     ],
-    ctaEyebrow: 'Initial conversation',
-    ctaTitle: 'Tell us which decision, process or product needs applied intelligence.',
-    cta: 'Schedule a consultation',
+    audiencesEyebrow: 'For',
+    audiences: ['Businesses and retailers', 'Governments and public agencies', 'Universities', 'Social organizations'],
+    ctaEyebrow: "Let's start",
+    ctaTitle: 'Which repetitive task do you want to stop doing?',
+    ctaLead: 'Tell us in a 30-minute conversation and we will show you what it looks like automated.',
+    cta: 'Book a demo',
+    ctaSecondary: 'See products',
   },
 }
 
@@ -220,73 +135,70 @@ export default function Home() {
 
       <AiToday language={language} />
 
-      <section className="section-grid intro-band">
-        <div>
-          <p className="eyebrow">{copy.introEyebrow}</p>
-          <h2>{copy.introTitle}</h2>
-        </div>
-        <p>{copy.introText}</p>
+      <section className="manifesto" aria-label={copy.manifestoAria}>
+        {copy.manifesto.map((line, i) => (
+          <motion.p
+            key={line}
+            className={i === copy.manifesto.length - 1 ? 'is-accent' : ''}
+            {...(reduce
+              ? {}
+              : {
+                  initial: { opacity: 0.12, y: 24 },
+                  whileInView: { opacity: 1, y: 0 },
+                  viewport: { amount: 0.8 },
+                  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+                })}
+          >
+            {line}
+          </motion.p>
+        ))}
       </section>
 
-      <section className="content-section">
-        <div className="section-heading">
-          <p className="eyebrow">{copy.solutionsEyebrow}</p>
-          <h2>{copy.solutionsTitle}</h2>
-        </div>
-        <div className="cards-grid four">
-          {copy.solutions.map((solution) => {
-            const Icon = solution.icon
-            return (
-              <article className="glass-card" key={solution.title}>
-                <Icon />
-                <h3>{solution.title}</h3>
-                <p>{solution.text}</p>
-              </article>
-            )
-          })}
-        </div>
-      </section>
-
-      <section className="content-section split-section">
-        <div>
-          <p className="eyebrow">{copy.audiencesEyebrow}</p>
-          <h2>{copy.audiencesTitle}</h2>
-          <div className="tag-list">
-            {copy.audiences.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </div>
-        </div>
-        <div>
-          <p className="eyebrow">{copy.casesEyebrow}</p>
-          <ul className="check-list">
-            {copy.cases.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="content-section split-section">
-        <div>
+      <section className="steps" aria-labelledby="steps-title">
+        <div className="steps-head">
           <p className="eyebrow">{copy.methodEyebrow}</p>
-          <h2>{copy.methodTitle}</h2>
+          <h2 id="steps-title">{copy.methodTitle}</h2>
         </div>
-        <ol className="method-list">
-          {copy.method.map((item) => (
-            <li key={item}>{item}</li>
+        <ol className="steps-list">
+          {copy.method.map(([title, text], i) => (
+            <motion.li
+              key={title}
+              {...(reduce
+                ? {}
+                : {
+                    initial: { opacity: 0, y: 26 },
+                    whileInView: { opacity: 1, y: 0 },
+                    viewport: { once: true, amount: 0.4 },
+                    transition: { duration: 0.6, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] },
+                  })}
+            >
+              <span className="steps-num">{String(i + 1).padStart(2, '0')}</span>
+              <strong>{title}</strong>
+              <p>{text}</p>
+            </motion.li>
           ))}
         </ol>
+        <div className="steps-audience">
+          <span>{copy.audiencesEyebrow}</span>
+          {copy.audiences.map((item) => (
+            <em key={item}>{item}</em>
+          ))}
+        </div>
       </section>
 
-      <section className="cta-band">
-        <div>
-          <p className="eyebrow">{copy.ctaEyebrow}</p>
-          <h2>{copy.ctaTitle}</h2>
+      <section className="final-cta" aria-labelledby="final-cta-title">
+        <span className="final-cta-glow" aria-hidden="true" />
+        <p className="eyebrow">{copy.ctaEyebrow}</p>
+        <h2 id="final-cta-title">{copy.ctaTitle}</h2>
+        <p>{copy.ctaLead}</p>
+        <div className="hero-actions">
+          <Link className="primary-button" to="/contacto">
+            {copy.cta} <ArrowRight size={18} />
+          </Link>
+          <Link className="secondary-button" to="/productos">
+            {copy.ctaSecondary}
+          </Link>
         </div>
-        <Link className="primary-button" to="/contacto">
-          {copy.cta}
-        </Link>
       </section>
     </div>
   )

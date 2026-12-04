@@ -1,3 +1,5 @@
+import { Menu, X } from 'lucide-react'
+import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useLanguage } from '../../i18n/language'
 import NniBadge from '../brand/NniBadge'
@@ -15,24 +17,29 @@ const navItems = [
 
 export default function Layout({ children }) {
   const { language, setLanguage } = useLanguage()
+  const [menuOpen, setMenuOpen] = useState(false)
   const copy = {
     es: {
       homeAria: 'Ir al inicio',
       tagline: 'Inteligencia aplicada',
       navAria: 'Navegación principal',
       languageAria: 'Cambiar idioma',
+      menu: 'Abrir menú',
+      close: 'Cerrar menú',
     },
     en: {
       homeAria: 'Go to home',
       tagline: 'Applied intelligence',
       navAria: 'Primary navigation',
       languageAria: 'Change language',
+      menu: 'Open menu',
+      close: 'Close menu',
     },
   }[language]
 
   return (
     <div className="site-shell">
-      <header className="site-header">
+      <header className={menuOpen ? 'site-header is-open' : 'site-header'}>
         <NavLink className="brand" to="/" aria-label={copy.homeAria}>
           <NniBadge size={54} alt="" />
           <span className="brand-copy">
@@ -41,7 +48,18 @@ export default function Layout({ children }) {
           </span>
         </NavLink>
 
-        <nav className="main-nav" aria-label={copy.navAria}>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="main-nav"
+          aria-label={menuOpen ? copy.close : copy.menu}
+          onClick={() => setMenuOpen((v) => !v)}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
+        <nav className="main-nav" id="main-nav" aria-label={copy.navAria}>
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -56,6 +74,7 @@ export default function Layout({ children }) {
                   .join(' ')
               }
               end={item.to === '/'}
+              onClick={() => setMenuOpen(false)}
             >
               {item.label[language]}
             </NavLink>
