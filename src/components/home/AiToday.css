@@ -1,0 +1,460 @@
+/* Inicio · «Lo que la IA hace hoy» */
+.ai-today {
+  padding: 120px 0 40px;
+}
+
+.ai-today-head {
+  max-width: 760px;
+  margin-bottom: 44px;
+}
+
+.ai-today-head h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.ai-today-head > p:last-child {
+  margin: 18px 0 0;
+  color: #b8c0cc;
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.ai-today-stage {
+  border: 1px solid rgba(143, 176, 255, 0.16);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(61, 107, 255, 0.14), transparent 40%),
+    linear-gradient(160deg, rgba(26, 29, 36, 0.9), rgba(12, 13, 17, 0.95));
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.ai-today-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid rgba(143, 176, 255, 0.12);
+}
+
+.ai-tab {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 22px 22px 26px;
+  border: 0;
+  border-right: 1px solid rgba(143, 176, 255, 0.1);
+  color: #8a93a3;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background 200ms, color 200ms;
+}
+
+.ai-tab:last-child {
+  border-right: 0;
+}
+
+.ai-tab:hover {
+  color: #d5dbe5;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ai-tab.is-on {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(61, 107, 255, 0.14), transparent);
+}
+
+.ai-tab:focus-visible {
+  outline: 2px solid #8fb0ff;
+  outline-offset: -4px;
+}
+
+.ai-tab-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+}
+
+.ai-tab.is-on .ai-tab-top svg {
+  color: #8fb0ff;
+}
+
+.ai-tab-title {
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.ai-tab-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(143, 176, 255, 0.12);
+}
+
+.ai-tab-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #3d6bff, #8fb0ff);
+}
+
+.ai-today-panel {
+  min-height: 430px;
+}
+
+.ai-today-panel-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 48px;
+  align-items: center;
+  padding: 48px;
+}
+
+.ai-today-copy h3 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.ai-today-copy p {
+  margin: 0 0 24px;
+  color: #b8c0cc;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.ai-today-product {
+  display: inline-flex;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgba(143, 176, 255, 0.24);
+  border-radius: 999px;
+  color: #8a93a3;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ai-today-product b {
+  color: #8fb0ff;
+}
+
+.ai-today-demo {
+  position: relative;
+  min-height: 330px;
+  padding: 26px;
+  border: 1px solid rgba(143, 176, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(8, 9, 12, 0.6);
+}
+
+.ai-today-note {
+  position: absolute;
+  top: -11px;
+  right: 18px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #8a93a3;
+  background: #16191f;
+  border: 1px solid rgba(143, 176, 255, 0.14);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Chat */
+.demo-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.demo-chat-head strong {
+  display: block;
+  color: #fff;
+}
+
+.demo-chat-head small {
+  color: #4ade80;
+  font-size: 0.74rem;
+}
+
+.demo-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #3d6bff, #25d366);
+  font-weight: 900;
+}
+
+.demo-chat-body {
+  display: grid;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 78%;
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.bubble-in {
+  justify-self: start;
+  color: #e3e8f0;
+  background: rgba(255, 255, 255, 0.07);
+  border-bottom-left-radius: 4px;
+}
+
+.bubble-out {
+  justify-self: end;
+  color: #fff;
+  background: linear-gradient(135deg, #2f5ef0, #3d6bff);
+  border-bottom-right-radius: 4px;
+}
+
+/* Documento */
+.demo-doc {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 22px;
+}
+
+.demo-doc-paper {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 20px 18px;
+  border-radius: 10px;
+  background: #eef1f6;
+  overflow: hidden;
+}
+
+.demo-doc-paper i {
+  display: block;
+  height: 7px;
+  border-radius: 4px;
+  background: #c9d0dc;
+}
+
+.demo-doc-name {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+  color: #1a1e26;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.demo-doc-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #3d6bff;
+  box-shadow: 0 0 18px 6px rgba(61, 107, 255, 0.45);
+}
+
+.demo-doc-fields {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.demo-doc-fields div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid rgba(143, 176, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(61, 107, 255, 0.06);
+  font-size: 0.82rem;
+}
+
+.demo-doc-fields span {
+  color: #8a93a3;
+}
+
+.demo-doc-fields b {
+  color: #fff;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 500;
+}
+
+.demo-ok {
+  margin: 6px 0 0;
+  color: #4ade80;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+/* Gráfica */
+.demo-chart svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.demo-chart .grid {
+  stroke: rgba(143, 176, 255, 0.1);
+  stroke-dasharray: 4 6;
+}
+
+.demo-chart .area {
+  fill: rgba(61, 107, 255, 0.12);
+}
+
+.demo-chart polyline {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.demo-chart .real {
+  stroke: #8fb0ff;
+}
+
+.demo-chart .fore {
+  stroke: #f0b45a;
+  stroke-dasharray: 8 8;
+}
+
+.demo-chart .peak {
+  fill: #f0b45a;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.demo-chart-legend {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+  color: #8a93a3;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.demo-chart-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  margin-right: 7px;
+  vertical-align: middle;
+  border-radius: 2px;
+}
+
+.lg-real::before { background: #8fb0ff; }
+.lg-fore::before { background: #f0b45a; }
+
+.demo-alert {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid #f0b45a;
+  border-radius: 6px;
+  color: #f6d9a8;
+  background: rgba(240, 180, 90, 0.08);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+/* Reunión */
+.demo-meeting {
+  display: grid;
+  gap: 16px;
+}
+
+.demo-wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 46px;
+}
+
+.demo-wave i {
+  flex: 1;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #8fb0ff, #3d6bff);
+  transform-origin: center;
+}
+
+.demo-transcript p {
+  margin: 0 0 4px;
+  color: #b8c0cc;
+  font-size: 0.86rem;
+  font-style: italic;
+}
+
+.demo-agreements {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid rgba(143, 176, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(61, 107, 255, 0.07);
+}
+
+.demo-agreements strong {
+  color: #8fb0ff;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.demo-agreements div {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  font-size: 0.86rem;
+}
+
+.demo-agreements span { color: #fff; }
+.demo-agreements em { color: #8a93a3; font-style: normal; }
+.demo-agreements b { color: #f0b45a; font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; }
+
+@media (max-width: 900px) {
+  .ai-today-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ai-tab:nth-child(2) { border-right: 0; }
+  .ai-tab:nth-child(-n + 2) { border-bottom: 1px solid rgba(143, 176, 255, 0.1); }
+  .ai-today-panel-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 30px 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ai-today { padding-top: 80px; }
+  .ai-tab { padding: 16px 14px 18px; }
+  .ai-tab-title { display: none; }
+  .ai-today-demo { padding: 20px 16px; min-height: 0; }
+  .demo-doc { grid-template-columns: 1fr; }
+  .demo-doc-paper { display: none; }
+  .bubble { max-width: 90%; }
+}

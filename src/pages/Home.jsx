@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../i18n/language'
 import AutomationEngine from '../components/home/AutomationEngine'
+import AiToday from '../components/home/AiToday'
 
 const homeCopy = {
   es: {
@@ -213,6 +214,8 @@ export default function Home() {
           <AutomationEngine language={language} />
         </motion.div>
       </section>
+
+      <AiToday language={language} />
 
       <section className="section-grid intro-band">
         <div>
