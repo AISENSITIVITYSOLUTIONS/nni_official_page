@@ -40,7 +40,7 @@
     #nni-courses .nc-hero-desc {max-width:43ch; color:var(--nc-muted); margin-top:14px; font-size:15px}
     #nni-courses .nc-actions {display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin-top:27px}
     #nni-courses .nc-action {display:inline-flex; align-items:center; justify-content:center; gap:14px; padding:12px 17px; border-radius:4px; min-height:46px; font-weight:800; font-size:13px}
-    #nni-courses .nc-primary {background:linear-gradient(135deg,var(--cyan),var(--cyan-strong)); color:#03111d}
+    #nni-courses .nc-primary {background:linear-gradient(135deg,var(--cyan),var(--cyan-strong)); color:#ffffff}
     #nni-courses .nc-primary:hover {background:var(--cyan)}
     #nni-courses .nc-link {display:inline-flex; align-items:center; gap:8px; font-size:13px; padding-block:12px; min-height:44px}
     #nni-courses .nc-link:hover {color:var(--nc-mint)}
@@ -61,7 +61,7 @@
     #nni-courses .nc-segments {display:flex; flex-wrap:wrap; align-items:center; gap:6px}
     #nni-courses .nc-segments button {display:inline-flex; gap:10px; align-items:center; padding:9px 12px; border:1px solid var(--nc-line); border-radius:4px; min-height:44px; font-size:12px}
     #nni-courses .nc-segments button span {font-size:11px; color:var(--nc-muted)}
-    #nni-courses .nc-segments button[aria-pressed="true"] {border-color:var(--nc-mint); color:var(--nc-mint); background:rgba(148,242,255,.12)}
+    #nni-courses .nc-segments button[aria-pressed="true"] {border-color:var(--nc-mint); color:var(--nc-mint); background:rgba(108, 150, 255,.12)}
     #nni-courses .nc-stage-side {display:flex; align-items:center; gap:13px; flex-wrap:wrap; color:var(--nc-muted); font-size:11px}
     #nni-courses .nc-stage-side button {display:inline-flex; align-items:center; gap:7px; border-bottom:1px solid var(--nc-line); padding:8px 0; min-height:44px; font-size:12px}
     #nni-courses .nc-detail {border-top:1px solid var(--nc-line); border-bottom:1px solid var(--nc-line)}
@@ -197,7 +197,7 @@
 #nni-courses .nc-promise {font-family: var(--nc-serif); font-size: 22px; line-height: 1.35; margin-top: 32px; color: #dbe5f1}
 #nni-courses .nc-hero-desc {font-size: 17px; line-height: 1.65; max-width: 46ch; margin-top: 16px}
 #nni-courses .nc-actions {margin-top: 36px; gap: 14px 28px}
-#nni-courses .nc-action {border-radius: 999px; padding: 14px 24px; min-height: 52px; font-weight: 600; font-size: 15px; gap: 12px; box-shadow: 0 18px 40px rgba(148,242,255,.16); transition: background .2s, gap .2s}
+#nni-courses .nc-action {border-radius: 999px; padding: 14px 24px; min-height: 52px; font-weight: 600; font-size: 15px; gap: 12px; box-shadow: 0 18px 40px rgba(108, 150, 255,.16); transition: background .2s, gap .2s}
 #nni-courses .nc-action:hover {gap: 16px; background: #fff}
 #nni-courses .nc-link {font-size: 15px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.25); padding-block: 6px; min-height: 0}
 #nni-courses .nc-link:hover {border-color: var(--nc-mint)}
@@ -253,7 +253,7 @@
 #nni-courses .nc-course summary {font-size: 14px; font-weight: 500}
 #nni-courses .nc-course summary:hover {color: var(--nc-mint)}
 #nni-courses .nc-course-detail {font-size: 14.5px; line-height: 1.6}
-#nni-courses .nc-team {background: radial-gradient(600px circle at 90% 0%, rgba(148,242,255,.08), transparent 50%), linear-gradient(180deg, #102039 0%, #0a1628 100%); gap: 12px 64px; padding: 44px 44px 36px}
+#nni-courses .nc-team {background: radial-gradient(600px circle at 90% 0%, rgba(108, 150, 255,.08), transparent 50%), linear-gradient(180deg, #102039 0%, #14171d 100%); gap: 12px 64px; padding: 44px 44px 36px}
 #nni-courses .nc-team h3 {font-size: 34px}
 
 /* Método */
@@ -264,7 +264,7 @@
 #nni-courses .nc-method li::before {font-family: var(--nc-mono); font-size: 13px}
 
 /* Cierre */
-#nni-courses .nc-close {padding: 56px 48px; margin-block: 24px 32px; border: 1px solid var(--nc-hair); border-radius: 8px; background: radial-gradient(700px circle at 100% 100%, rgba(148,242,255,.1), transparent 55%), linear-gradient(180deg, #0f1f37, #0a1628)}
+#nni-courses .nc-close {padding: 56px 48px; margin-block: 24px 32px; border: 1px solid var(--nc-hair); border-radius: 8px; background: radial-gradient(700px circle at 100% 100%, rgba(108, 150, 255,.1), transparent 55%), linear-gradient(180deg, #0f1f37, #14171d)}
 #nni-courses .nc-close h2 {font-family: var(--nc-serif); font-weight: 400; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; margin-bottom: 12px}
 #nni-courses .nc-close p {font-size: 16px}
 #nni-courses .nc-note {font-family: var(--nc-mono); font-size: 11px; letter-spacing: .03em; border-color: var(--nc-hair)}

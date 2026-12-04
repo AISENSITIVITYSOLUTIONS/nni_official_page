@@ -55,7 +55,7 @@
   position: absolute;
   inset: -6px;
   border-radius: 12px;
-  border: 2px solid var(--cyan, #94f2ff);
+  border: 2px solid var(--cyan, #8fb0ff);
   pointer-events: none;
 }
 
@@ -251,7 +251,7 @@
 }
 
 .pcard-status.is-live i   { background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18), 0 0 10px rgba(74, 222, 128, 0.6); }
-.pcard-status.is-access i { background: #94f2ff; box-shadow: 0 0 0 3px rgba(148, 242, 255, 0.18), 0 0 10px rgba(148, 242, 255, 0.6); }
+.pcard-status.is-access i { background: #8fb0ff; box-shadow: 0 0 0 3px rgba(108, 150, 255, 0.18), 0 0 10px rgba(108, 150, 255, 0.6); }
 .pcard-status.is-launch i { background: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18), 0 0 10px rgba(251, 191, 36, 0.6); }
 .pcard-status.is-build i  { background: #8fa3bd; }
 
@@ -366,7 +366,7 @@
     /* canto en acento */
     0 0 0 1px color-mix(in srgb, var(--accent) 34%, rgba(232, 238, 246, 0.1)),
     /* grosor y sombra */
-    0 3px 0 -1px #050b16,
+    0 3px 0 -1px #0b0c0f,
     0 10px 18px -8px rgba(0, 0, 0, 0.8);
   transition: box-shadow 350ms ease, color 300ms ease;
 }
@@ -392,7 +392,7 @@
     0 1px 0 rgba(255, 255, 255, 0.22) inset,
     0 -2px 0 rgba(0, 0, 0, 0.45) inset,
     0 0 0 1px var(--accent),
-    0 3px 0 -1px #050b16,
+    0 3px 0 -1px #0b0c0f,
     0 14px 24px -8px rgba(0, 0, 0, 0.9),
     0 0 24px -6px var(--accentGlow);
 }
@@ -542,12 +542,12 @@
 .pcard-primary {
   padding: 0 20px;
   border-radius: 999px;
-  color: #04101d;
-  background: linear-gradient(180deg, #b4f6ff, #94f2ff 55%, #78dfee);
+  color: #ffffff;
+  background: linear-gradient(180deg, #b4f6ff, #8fb0ff 55%, #78dfee);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.6) inset,
     0 -2px 0 rgba(0, 60, 80, 0.25) inset,
-    0 10px 24px -10px rgba(148, 242, 255, 0.7);
+    0 10px 24px -10px rgba(108, 150, 255, 0.7);
 }
 
 .pcard-primary:hover {
@@ -568,7 +568,7 @@
 
 .pcard-primary:focus-visible,
 .pcard-link:focus-visible {
-  outline: 2px solid #94f2ff;
+  outline: 2px solid #8fb0ff;
   outline-offset: 4px;
 }
 

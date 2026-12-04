@@ -8,19 +8,20 @@ import {
   Workflow,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { useEffect, useRef } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../i18n/language'
-import NniBadge from '../components/brand/NniBadge'
-import { initFp3d } from '../utils/fp3d'
+import AutomationEngine from '../components/home/AutomationEngine'
 
 const homeCopy = {
   es: {
-    heroEyebrow: 'Identidad inteligente · decisiones seguras',
-    heroTitle: 'Inteligencia aplicada para instituciones que necesitan decidir mejor.',
+    heroEyebrow: 'Inteligencia artificial aplicada a empresas',
+    heroTitleA: 'Lo repetitivo se vuelve automático.',
+    heroTitleB: 'El tiempo, fácil.',
     heroLead:
-      'Neural Network Initiative convierte datos, procesos y conocimiento experto en sistemas digitales, modelos de IA, tableros y productos capaces de ordenar la complejidad institucional.',
-    primary: 'Solicitar diagnóstico',
-    secondary: 'Ver experiencias',
+      'En NNI creamos productos de IA que atienden clientes, ordenan cobros, redactan acuerdos y reportan por ti, para que tu equipo dedique sus horas a lo que de verdad hace crecer la empresa.',
+    primary: 'Ver productos',
+    secondary: 'Agendar demostración',
+    proof: ['Atención 24/7 con IA', 'Procesos sin captura manual', 'Datos en tiempo real'],
     panelAria: 'Capacidades de Neural Network Initiative',
     panelStatus: 'NNI intelligence layer',
     signals: [
@@ -84,12 +85,14 @@ const homeCopy = {
     cta: 'Agendar consulta',
   },
   en: {
-    heroEyebrow: 'Intelligent identity · safer decisions',
-    heroTitle: 'Applied intelligence for institutions that need to make better decisions.',
+    heroEyebrow: 'Artificial intelligence applied to business',
+    heroTitleA: 'Repetitive work becomes automatic.',
+    heroTitleB: 'Time becomes easy.',
     heroLead:
-      'Neural Network Initiative turns data, processes and expert knowledge into digital systems, AI models, dashboards and products capable of organizing institutional complexity.',
-    primary: 'Request an assessment',
-    secondary: 'View work',
+      'At NNI we build AI products that serve customers, organize payments, draft agreements and report for you, so your team spends its hours on what truly grows the business.',
+    primary: 'See products',
+    secondary: 'Book a demo',
+    proof: ['24/7 AI customer service', 'No manual data entry', 'Real-time data'],
     panelAria: 'Neural Network Initiative capabilities',
     panelStatus: 'NNI intelligence layer',
     signals: [
@@ -157,35 +160,58 @@ const homeCopy = {
 export default function Home() {
   const { language } = useLanguage()
   const copy = homeCopy[language]
-  const badgeRef = useRef(null)
-
-  useEffect(() => {
-    const target = badgeRef.current?.querySelector('.nni-badge')
-    if (!target) return undefined
-    const tilt = initFp3d(target, { maxTilt: 14, glareMax: 0, gyro: false })
-    return () => tilt.destroy()
-  }, [])
+  const reduce = useReducedMotion()
+  const rise = (delay) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 26 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+        }
 
   return (
     <div className="home-page">
       <section className="home-hero">
-        <div className="hero-copy">
-          <p className="eyebrow">{copy.heroEyebrow}</p>
-          <h1>{copy.heroTitle}</h1>
-          <p className="hero-lead">{copy.heroLead}</p>
-          <div className="hero-actions">
-            <Link className="primary-button" to="/contacto">
-              {copy.primary} <ArrowRight size={18} />
-            </Link>
-            <Link className="secondary-button" to="/productos">
-              {copy.secondary}
-            </Link>
-          </div>
+        <div className="hero-backdrop" aria-hidden="true">
+          <span className="hero-grid" />
+          <span className="hero-scan" />
+          <span className="hero-orb" />
         </div>
 
-        <div className="hero-badge" ref={badgeRef} aria-hidden="true">
-          <NniBadge size={360} large alt="" />
+        <div className="hero-copy">
+          <motion.p className="eyebrow" {...rise(0)}>
+            {copy.heroEyebrow}
+          </motion.p>
+          <h1>
+            <motion.span className="hero-line" {...rise(0.08)}>
+              {copy.heroTitleA}
+            </motion.span>
+            <motion.span className="hero-line hero-line-accent" {...rise(0.22)}>
+              {copy.heroTitleB}
+            </motion.span>
+          </h1>
+          <motion.p className="hero-lead" {...rise(0.36)}>
+            {copy.heroLead}
+          </motion.p>
+          <motion.div className="hero-actions" {...rise(0.48)}>
+            <Link className="primary-button" to="/productos">
+              {copy.primary} <ArrowRight size={18} />
+            </Link>
+            <Link className="secondary-button" to="/contacto">
+              {copy.secondary}
+            </Link>
+          </motion.div>
+          <motion.ul className="hero-proof" {...rise(0.6)}>
+            {copy.proof.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </motion.ul>
         </div>
+
+        <motion.div className="hero-engine" {...rise(0.3)}>
+          <AutomationEngine language={language} />
+        </motion.div>
       </section>
 
       <section className="section-grid intro-band">
