@@ -8,7 +8,7 @@
   display: flex;
   flex-wrap: wrap;
   overflow: hidden;
-  border: 1px solid rgba(148, 242, 255, 0.14);
+  border: 1px solid rgba(108, 150, 255, 0.14);
   border-radius: 14px;
   box-shadow: 0 60px 120px rgba(0, 0, 0, 0.55);
 }
@@ -25,7 +25,7 @@
 .interest-kicker,
 .interest legend,
 .interest-facts dt {
-  color: #94f2ff;
+  color: #8fb0ff;
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
@@ -43,7 +43,7 @@
 
 .interest-aside p {
   margin: 0;
-  color: #c5d2e3;
+  color: #b8c0cc;
   font-size: 1.05rem;
   line-height: 1.6;
 }
@@ -87,7 +87,7 @@
   padding: 10px 12px;
   border: 1px solid rgba(232, 238, 246, 0.14);
   border-radius: 8px;
-  color: #c5d2e3;
+  color: #b8c0cc;
   background: transparent;
   text-align: left;
   cursor: pointer;
@@ -96,8 +96,8 @@
 
 .interest-option strong { display: block; font-size: 0.95rem; font-weight: 600; }
 .interest-option span { display: block; margin-top: 4px; font-size: 0.75rem; opacity: 0.75; }
-.interest-option:hover { border-color: rgba(148, 242, 255, 0.4); }
-.interest-option.is-on { border-color: #94f2ff; color: #fff; background: rgba(148, 242, 255, 0.1); }
+.interest-option:hover { border-color: rgba(108, 150, 255, 0.4); }
+.interest-option.is-on { border-color: #8fb0ff; color: #fff; background: rgba(108, 150, 255, 0.1); }
 
 .interest-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 
@@ -105,7 +105,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  color: #c5d2e3;
+  color: #b8c0cc;
   font-size: 0.82rem;
 }
 
@@ -115,23 +115,23 @@
   border: 1px solid rgba(232, 238, 246, 0.16);
   border-radius: 6px;
   color: #fff;
-  background: #06101f;
+  background: #0f1115;
   font-size: 1rem;
 }
 
 .interest input:focus,
 .interest button:focus-visible {
   outline: none;
-  border-color: #94f2ff;
-  box-shadow: 0 0 0 3px rgba(148, 242, 255, 0.22);
+  border-color: #8fb0ff;
+  box-shadow: 0 0 0 3px rgba(108, 150, 255, 0.22);
 }
 
 .interest-muted { color: #8fa3bd; }
 .interest-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 .interest .interest-consent { flex-direction: row; align-items: flex-start; gap: 12px; color: #8fa3bd; line-height: 1.5; }
-.interest-consent input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: #94f2ff; }
-.interest-consent a { color: #94f2ff; }
+.interest-consent input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: #8fb0ff; }
+.interest-consent a { color: #8fb0ff; }
 
 .interest-error { margin: 0; padding: 12px 14px; border-radius: 6px; color: #ffd9cc; background: rgba(180, 64, 15, 0.22); font-size: 0.9rem; }
 
@@ -139,26 +139,26 @@
   min-height: 54px;
   border: 0;
   border-radius: 999px;
-  color: #04101d;
-  background: #94f2ff;
+  color: #ffffff;
+  background: #8fb0ff;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 18px 40px rgba(148, 242, 255, 0.18);
+  box-shadow: 0 18px 40px rgba(108, 150, 255, 0.18);
 }
 
 .interest-submit:disabled { opacity: 0.6; cursor: progress; }
 
 .interest-done { display: flex; flex-direction: column; gap: 18px; padding: 40px 0; }
-.interest-done svg { fill: none; stroke: #94f2ff; stroke-width: 1.5; }
+.interest-done svg { fill: none; stroke: #8fb0ff; stroke-width: 1.5; }
 .interest-done h2 { margin: 0; color: #fff; font-family: 'IBM Plex Serif', Georgia, serif; font-size: 2rem; font-weight: 400; }
-.interest-done p { margin: 0; color: #c5d2e3; font-size: 1.05rem; line-height: 1.6; }
+.interest-done p { margin: 0; color: #b8c0cc; font-size: 1.05rem; line-height: 1.6; }
 
 .interest-ghost {
   align-self: flex-start;
   min-height: 44px;
   padding: 0 20px;
-  border: 1px solid rgba(148, 242, 255, 0.4);
+  border: 1px solid rgba(108, 150, 255, 0.4);
   border-radius: 999px;
   color: #fff;
   background: transparent;

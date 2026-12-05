@@ -11,10 +11,10 @@
   padding: 0;
   flex-direction: column;
   overflow: hidden;
-  border-color: rgba(148, 242, 255, 0.2);
+  border-color: rgba(108, 150, 255, 0.2);
   border-radius: 14px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(148, 242, 255, 0.12), transparent 32%),
+    radial-gradient(circle at 50% 0%, rgba(108, 150, 255, 0.12), transparent 32%),
     linear-gradient(145deg, rgba(20, 35, 56, 0.92), rgba(7, 17, 31, 0.78));
 }
 
@@ -25,7 +25,7 @@
   height: auto;
   object-fit: cover;
   object-position: center top;
-  border-bottom: 1px solid rgba(148, 242, 255, 0.18);
+  border-bottom: 1px solid rgba(108, 150, 255, 0.18);
 }
 
 .about-page .team-card h2,
@@ -49,8 +49,8 @@
   justify-content: center;
   padding-block: 6px;
   background:
-    radial-gradient(circle at 18% 0%, rgba(148, 242, 255, 0.1), transparent 34%),
-    linear-gradient(145deg, rgba(14, 28, 48, 0.82), rgba(5, 13, 25, 0.68));
+    radial-gradient(circle at 18% 0%, rgba(108, 150, 255, 0.1), transparent 34%),
+    linear-gradient(145deg, rgba(14, 28, 48, 0.82), rgba(12, 13, 17, 0.68));
 }
 
 .about-page .team-card:not(:has(.team-portrait)) h2 {

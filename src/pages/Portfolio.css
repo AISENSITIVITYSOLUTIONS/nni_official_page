@@ -29,13 +29,13 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
-  background: rgba(13, 26, 43, 0.6);
+  background: rgba(22, 25, 31, 0.6);
   text-decoration: none;
   cursor: pointer;
 }
 
 .pf-tool.is-primary {
-  color: #03111d;
+  color: #ffffff;
   border-color: transparent;
   background: linear-gradient(135deg, var(--cyan), var(--cyan-strong));
   font-weight: 700;
@@ -51,7 +51,7 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   color: var(--ink);
-  background: #050d1a;
+  background: #0c0d10;
   box-shadow:
     0 40px 80px -30px rgba(0, 0, 0, 0.8),
     0 0 0 1px rgba(255, 255, 255, 0.02) inset;
@@ -67,7 +67,7 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(60cqw 40cqw at 88% -10%, rgba(148, 242, 255, 0.13), transparent 60%),
+    radial-gradient(60cqw 40cqw at 88% -10%, rgba(108, 150, 255, 0.13), transparent 60%),
     radial-gradient(50cqw 36cqw at -8% 110%, rgba(59, 130, 246, 0.12), transparent 60%),
     linear-gradient(160deg, #071427 0%, #040a16 55%, #06182a 100%);
 }
@@ -77,8 +77,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(148, 242, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 242, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(108, 150, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108, 150, 255, 0.045) 1px, transparent 1px);
   background-size: 3cqw 3cqw;
   mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
 }
@@ -100,7 +100,7 @@
 
 .pf-sheet-foot {
   padding-top: 1cqw;
-  border-top: 1px solid rgba(148, 242, 255, 0.12);
+  border-top: 1px solid rgba(108, 150, 255, 0.12);
   opacity: 0.75;
 }
 
@@ -215,7 +215,7 @@
   border-radius: 1cqw;
   background:
     radial-gradient(26cqw 14cqw at 100% 0%, var(--glow), transparent 70%),
-    linear-gradient(165deg, rgba(14, 40, 40, 0.95), rgba(6, 14, 27, 0.95));
+    linear-gradient(165deg, rgba(14, 40, 40, 0.95), rgba(14, 15, 19, 0.95));
   box-shadow:
     0 2cqw 4cqw -2cqw rgba(0, 0, 0, 0.85),
     0 0 3cqw -1cqw rgba(37, 211, 102, 0.35),
@@ -325,7 +325,7 @@
   padding: 1cqw 1.6cqw 0.6cqw;
   border: 1px solid var(--line);
   border-radius: 1cqw;
-  background: linear-gradient(160deg, rgba(18, 34, 55, 0.85), rgba(8, 18, 33, 0.7));
+  background: linear-gradient(160deg, rgba(28, 31, 38, 0.85), rgba(8, 18, 33, 0.7));
   box-shadow: 0 2cqw 4cqw -2cqw rgba(0, 0, 0, 0.7);
   transform: perspective(80cqw) rotateY(-6deg);
   transform-origin: left center;
@@ -335,7 +335,7 @@
   display: flex;
   gap: 1cqw;
   padding: 0.45cqw 0;
-  border-top: 1px solid rgba(148, 242, 255, 0.1);
+  border-top: 1px solid rgba(108, 150, 255, 0.1);
 }
 
 .pf-cap:first-of-type {
@@ -388,7 +388,7 @@
 }
 
 .pf-status.is-live { color: #4ade80; background: rgba(74, 222, 128, 0.08); }
-.pf-status.is-access { color: #94f2ff; background: rgba(148, 242, 255, 0.08); }
+.pf-status.is-access { color: #8fb0ff; background: rgba(108, 150, 255, 0.08); }
 .pf-status.is-launch { color: #facc15; background: rgba(250, 204, 21, 0.08); }
 .pf-status.is-build { color: #cbd5e1; background: rgba(203, 213, 225, 0.06); }
 
@@ -397,11 +397,11 @@
 .pf-mini,
 .pf-closing {
   position: relative;
-  border: 1px solid rgba(148, 242, 255, 0.14);
+  border: 1px solid rgba(108, 150, 255, 0.14);
   border-radius: 1cqw;
   background:
-    radial-gradient(28cqw 14cqw at 100% 0%, var(--glow, rgba(148, 242, 255, 0.2)), transparent 70%),
-    linear-gradient(165deg, rgba(18, 34, 55, 0.92), rgba(6, 14, 27, 0.92));
+    radial-gradient(28cqw 14cqw at 100% 0%, var(--glow, rgba(108, 150, 255, 0.2)), transparent 70%),
+    linear-gradient(165deg, rgba(28, 31, 38, 0.92), rgba(14, 15, 19, 0.92));
   box-shadow:
     0 1.6cqw 3cqw -1.6cqw rgba(0, 0, 0, 0.85),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -521,9 +521,9 @@
   display: grid;
   gap: 0.3cqw;
   padding: 1.1cqw 1cqw;
-  border: 1px solid rgba(148, 242, 255, calc(0.18 + var(--i) * 0.12));
+  border: 1px solid rgba(108, 150, 255, calc(0.18 + var(--i) * 0.12));
   border-radius: 0.7cqw;
-  background: linear-gradient(160deg, rgba(148, 242, 255, calc(0.05 + var(--i) * 0.05)), rgba(148, 242, 255, 0.01));
+  background: linear-gradient(160deg, rgba(108, 150, 255, calc(0.05 + var(--i) * 0.05)), rgba(108, 150, 255, 0.01));
   font-size: 0.9cqw;
   font-weight: 600;
   transform: rotateY(-14deg) translateZ(calc(var(--i) * 1.2cqw));
@@ -535,7 +535,7 @@
   height: 1.8cqw;
   margin-bottom: 0.3cqw;
   color: var(--cyan);
-  filter: drop-shadow(0 0 0.6cqw rgba(148, 242, 255, 0.5));
+  filter: drop-shadow(0 0 0.6cqw rgba(108, 150, 255, 0.5));
 }
 
 .pf-layer em {
@@ -581,7 +581,7 @@
 .pf-tags span {
   padding: 0.18cqw 0.55cqw;
   border-radius: 0.4cqw;
-  background: rgba(148, 242, 255, 0.07);
+  background: rgba(108, 150, 255, 0.07);
   color: #d6e6f5;
   font-size: 0.64cqw;
 }
@@ -656,9 +656,9 @@
   display: flex;
   flex-direction: column;
   padding: 1.3cqw 1.4cqw;
-  border-color: rgba(148, 242, 255, 0.4);
+  border-color: rgba(108, 150, 255, 0.4);
   background:
-    radial-gradient(20cqw 14cqw at 0% 100%, rgba(148, 242, 255, 0.22), transparent 70%),
+    radial-gradient(20cqw 14cqw at 0% 100%, rgba(108, 150, 255, 0.22), transparent 70%),
     linear-gradient(165deg, rgba(20, 52, 74, 0.95), rgba(6, 18, 32, 0.95));
 }
 
@@ -719,7 +719,7 @@
   html,
   body,
   .site-shell {
-    background: #050d1a !important;
+    background: #0c0d10 !important;
   }
 
   .site-header,
