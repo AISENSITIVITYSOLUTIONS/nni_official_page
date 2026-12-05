@@ -171,12 +171,19 @@
   .zr-a { width: 320px; height: 320px; }
   .zr-b { width: 270px; height: 270px; }
   .zr-c { width: 360px; height: 360px; }
-  .zia-chip { font-size: 0.72rem; padding: 8px 10px; }
-  .zia-chip-0 { top: 10px; left: -6px; }
-  .zia-chip-1 { top: 45%; right: -6px; }
-  .zia-chip-2 { bottom: 20px; left: -6px; }
+  .zia-chip { font-size: 0.7rem; padding: 7px 10px; transform: translateZ(40px); white-space: nowrap; }
+  .zia-chip-0 { top: 6px; left: 4px; }
+  .zia-chip-1 { top: auto; bottom: 74px; right: 4px; }
+  .zia-chip-2 { bottom: 20px; left: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .zr, .zia-3d-float { animation: none; }
+}
+
+/* En tableta y celular, las etiquetas siempre quedan por encima del teléfono */
+@media (max-width: 900px) {
+  .zia-3d,
+  .zia-3d-float { transform-style: flat; }
+  .zia-chip { z-index: 5; transform: none; }
 }
