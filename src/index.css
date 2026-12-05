@@ -32,3 +32,7 @@ textarea,
 select {
   font: inherit;
 }
+
+body {
+  overflow-x: hidden;
+}

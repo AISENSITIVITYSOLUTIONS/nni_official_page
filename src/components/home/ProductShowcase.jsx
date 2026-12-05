@@ -105,6 +105,7 @@ export default function ProductShowcase({ language = 'es' }) {
     problem: p.problem[language],
     solution: p.solution[language],
     tech: p.tech[language],
+    lang: language,
     label: p.interest ? p.interest[language] : copy.open,
     to: p.interest ? `/interes?origen=${p.interest.origen}` : p.href ? null : '/productos',
     href: p.href,
