@@ -25,7 +25,7 @@ const ICONS = {
   'Delitos-SESNSP': BarChart3,
 }
 
-const GRID = ['AllAIs', 'Cash-ito', 'EasyMeet', 'InQilinos', 'FaceR', 'Delitos-SESNSP']
+const GRID = ['AllAIs', 'FaceR', 'Cash-ito', 'InQilinos', 'Delitos-SESNSP', 'EasyMeet']
 const CLIENTS = ['Z e-Scooters', 'La Cantina Artesanal', 'La Camionera', 'Lukas Beeckman', 'Delitos-SESNSP', 'FaceR']
 
 const COPY = {
