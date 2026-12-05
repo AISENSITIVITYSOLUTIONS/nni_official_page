@@ -773,7 +773,7 @@
   80% { color: #5f6878; }
 }
 
-/* ===== Delitos-SESNSP · mapa de calor ===== */
+/* ===== Dashboard Delitos · mapa de calor ===== */
 .fx-sesnsp {
   display: grid;
   grid-template-columns: 1.25fr 1fr;

@@ -11,7 +11,7 @@ const FX = {
   EasyMeet: EasyMeetFx,
   InQilinos: InQilinosFx,
   FaceR: FaceRFx,
-  'Delitos-SESNSP': DelitosFx,
+  'Dashboard Delitos': DelitosFx,
 }
 
 export default function ProductFx({ name, lang = 'es' }) {

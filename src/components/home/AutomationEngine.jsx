@@ -14,7 +14,7 @@ const TASKS = {
     { task: 'Cobrar rentas y registrar pagos', product: 'InQilinos', minutes: 50 },
     { task: 'Validar identidad en la entrada', product: 'FaceR', minutes: 25 },
     { task: 'Actualizar inventario y ventas', product: 'La Cantina', minutes: 30 },
-    { task: 'Armar reporte de incidencia', product: 'Delitos-SESNSP', minutes: 60 },
+    { task: 'Armar reporte de incidencia', product: 'Dashboard Delitos', minutes: 60 },
   ],
   en: [
     { task: 'Answer 120 WhatsApp messages', product: 'ZIA', minutes: 95 },
@@ -24,7 +24,7 @@ const TASKS = {
     { task: 'Collect rent and log payments', product: 'InQilinos', minutes: 50 },
     { task: 'Verify identity at the door', product: 'FaceR', minutes: 25 },
     { task: 'Update inventory and sales', product: 'La Cantina', minutes: 30 },
-    { task: 'Build an incident report', product: 'Delitos-SESNSP', minutes: 60 },
+    { task: 'Build an incident report', product: 'Dashboard Delitos', minutes: 60 },
   ],
 }
 

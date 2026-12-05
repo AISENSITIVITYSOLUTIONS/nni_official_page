@@ -34,7 +34,7 @@ const COPY = {
         verb: 'Anticipa',
         title: 'Ve venir lo que pasará con tus números',
         text: 'Modelos que aprenden de tu historial para proyectar ventas, demanda o riesgos, y avisarte antes de que el problema llegue.',
-        product: 'Delitos-SESNSP · Tableros NNI',
+        product: 'Dashboard Delitos · Tableros NNI',
       },
       {
         id: 'resume',
@@ -103,7 +103,7 @@ const COPY = {
         verb: 'Forecasts',
         title: 'See what is coming in your numbers',
         text: 'Models that learn from your history to project sales, demand or risk, and warn you before the problem arrives.',
-        product: 'Delitos-SESNSP · NNI dashboards',
+        product: 'Dashboard Delitos · NNI dashboards',
       },
       {
         id: 'resume',
