@@ -27,3 +27,8 @@
 @media (prefers-reduced-motion: reduce) {
   .fx *, .orb-card-glow { animation: none !important; }
 }
+
+/* Que ninguna escena empuje su contenedor en pantallas angostas */
+.fx > * { min-width: 0; }
+.fx-ai { grid-template-columns: minmax(0, 1fr); }
+.ai-prompt { min-width: 0; overflow: hidden; }
