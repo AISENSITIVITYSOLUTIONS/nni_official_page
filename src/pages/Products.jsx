@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ExternalLink, FileText, Volume2, VolumeX } from 'lucide-react'
 import { drawFaceMesh, initFp3d } from '../utils/fp3d'
 import { useLanguage } from '../i18n/language'
 import ProductFlipCard from '../components/products/ProductFlipCard'
+import DataIntelligence from '../components/products/DataIntelligence'
 import { productVisuals, products, statusTone } from '../data/products'
 import './ProductCards.css'
 
@@ -66,6 +67,12 @@ export default function Products() {
   const faceMeshRef = useRef(null)
   const videoRef = useRef(null)
   const [soundEnabled, setSoundEnabled] = useState(false)
+  const { hash } = useLocation()
+
+  // /productos#datos (y el antiguo /dashboard) lleva directo a Inteligencia de datos.
+  useEffect(() => {
+    if (hash === '#datos') setTimeout(() => document.getElementById('datos')?.scrollIntoView({ behavior: 'smooth' }), 80)
+  }, [hash])
 
   useEffect(() => {
     const panel = initFp3d(featuredPanelRef.current, { maxTilt: 7, glareMax: 0.42 })
@@ -166,6 +173,8 @@ export default function Products() {
           />
         ))}
       </div>
+
+      <DataIntelligence language={language} />
     </section>
   )
 }

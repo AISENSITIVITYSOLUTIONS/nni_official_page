@@ -11,7 +11,6 @@ const navItems = [
   { to: '/cursos', label: { es: 'Cursos', en: 'Training' } },
   { to: '/publicaciones', label: { es: 'Publicaciones', en: 'Publications' } },
   { to: '/nosotros', label: { es: 'Nosotros', en: 'About' } },
-  { to: '/dashboard', label: { es: 'Panel', en: 'Dashboard' } },
   { to: '/contacto', label: { es: 'Contacto', en: 'Contact' }, cta: true },
 ]
 

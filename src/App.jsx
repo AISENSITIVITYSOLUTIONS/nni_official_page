@@ -3,7 +3,6 @@ import Layout from './components/layout/Layout'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Courses from './pages/Courses'
-import Dashboard from './pages/Dashboard'
 import Home from './pages/Home'
 import Portfolio from './pages/Portfolio'
 import Products from './pages/Products'
@@ -29,7 +28,8 @@ export default function App() {
             <Route path="/portfolio" element={<Navigate to="/portafolio" replace />} />
             <Route path="/publicaciones" element={<Publications />} />
             <Route path="/nosotros" element={<About />} />
-            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/dashboard" element={<Navigate to="/productos#datos" replace />} />
+            <Route path="/panel" element={<Navigate to="/productos#datos" replace />} />
             <Route path="/contacto" element={<Contact />} />
             <Route path="/privacidad" element={<Privacy />} />
             <Route path="/interes" element={<InterestForm />} />
