@@ -1,18 +1,18 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
-  ArrowUpRight,
   BarChart3,
   Bot,
   CalendarCheck,
   Fingerprint,
   Home as HomeIcon,
   Layers,
-  MessageCircle,
   Wallet,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { products, statusTone } from '../../data/products'
+import ProductTheater from './ProductTheater'
+import ZiaStage from './ZiaStage'
 import './ProductShowcase.css'
 
 // Vitrina de productos del inicio: ZIA destacado + rejilla con brillo que sigue al cursor.
@@ -43,6 +43,8 @@ const COPY = {
       ['in', 'Perfecto, lo quiero'],
       ['out', 'Listo. Te paso con una asesora para cerrar tu pedido.'],
     ],
+    ziaChips: ['Responde al instante', 'Asesor humano conectado', 'Datos reales del negocio'],
+    labels: { before: 'Antes', after: 'Con IA de NNI', chapter: 'Producto' },
     open: 'Conocer',
     request: 'Solicitar acceso',
     all: 'Ver todos los productos',
@@ -62,6 +64,8 @@ const COPY = {
       ['in', 'Great, I want it'],
       ['out', 'Done. I’m connecting you with an advisor to close your order.'],
     ],
+    ziaChips: ['Instant replies', 'Human advisor connected', 'Real business data'],
+    labels: { before: 'Before', after: 'With NNI AI', chapter: 'Product' },
     open: 'Explore',
     request: 'Request access',
     all: 'See all products',
@@ -91,6 +95,21 @@ export default function ProductShowcase({ language = 'es' }) {
           transition: { duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
         }
 
+  const orbitItems = grid.map((p) => ({
+    name: p.name,
+    icon: ICONS[p.name] ?? Layers,
+    tone: statusTone(p.status),
+    status: p.status[language],
+    category: p.category[language],
+    value: p.value[language],
+    problem: p.problem[language],
+    solution: p.solution[language],
+    tech: p.tech[language],
+    label: p.interest ? p.interest[language] : copy.open,
+    to: p.interest ? `/interes?origen=${p.interest.origen}` : p.href ? null : '/productos',
+    href: p.href,
+  }))
+
   return (
     <section className="showcase" id="productos" aria-labelledby="showcase-title">
       <motion.div className="showcase-head" {...reveal()}>
@@ -119,80 +138,11 @@ export default function ProductShowcase({ language = 'es' }) {
             </div>
           </div>
 
-          <div className="zia-phone" aria-hidden="true">
-            <div className="zia-phone-top">
-              <span className="demo-avatar">Z</span>
-              <div>
-                <strong>ZIA</strong>
-                <small>WhatsApp Business</small>
-              </div>
-              <MessageCircle size={18} />
-            </div>
-            <div className="zia-phone-body">
-              {copy.ziaChat.map(([side, text], i) => (
-                <motion.p
-                  key={text}
-                  className={`bubble bubble-${side}`}
-                  initial={reduce ? false : { opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.6 }}
-                  transition={{ delay: 0.4 + i * 1.1, duration: 0.45 }}
-                >
-                  {text}
-                </motion.p>
-              ))}
-              <span className="zia-typing">
-                <i />
-                <i />
-                <i />
-              </span>
-            </div>
-          </div>
+          <ZiaStage chat={copy.ziaChat} chips={copy.ziaChips} />
         </motion.article>
       )}
 
-      <div className="showcase-grid">
-        {grid.map((p, i) => {
-          const Icon = ICONS[p.name] ?? Layers
-          const tone = statusTone(p.status)
-          const external = p.href && !p.href.includes('nni.ai/contacto')
-          const to = p.interest ? `/interes?origen=${p.interest.origen}` : null
-          const label = p.interest ? p.interest[language] : copy.open
-          const inner = (
-            <>
-              <span className="pc-top">
-                <span className="pc-icon">
-                  <Icon size={20} />
-                </span>
-                <span className={`pc-status tone-${tone}`}>{p.status[language]}</span>
-              </span>
-              <span className="pc-cat">{p.category[language]}</span>
-              <strong className="pc-name">{p.name}</strong>
-              <span className="pc-value">{p.value[language]}</span>
-              <span className="pc-cta">
-                {label} <ArrowUpRight size={16} />
-              </span>
-            </>
-          )
-          return (
-            <motion.div key={p.name} {...reveal(i % 3)}>
-              {to ? (
-                <Link className="pc spot" to={to} onMouseMove={spotlight}>
-                  {inner}
-                </Link>
-              ) : external ? (
-                <a className="pc spot" href={p.href} target="_blank" rel="noopener" onMouseMove={spotlight}>
-                  {inner}
-                </a>
-              ) : (
-                <Link className="pc spot" to="/productos" onMouseMove={spotlight}>
-                  {inner}
-                </Link>
-              )}
-            </motion.div>
-          )
-        })}
-      </div>
+      <ProductTheater items={orbitItems} labels={copy.labels} />
 
       <div className="showcase-foot">
         <Link className="secondary-button" to="/productos">

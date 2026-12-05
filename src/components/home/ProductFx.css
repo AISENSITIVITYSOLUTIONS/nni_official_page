@@ -1,0 +1,207 @@
+/* ===== Efectos por producto ===== */
+.fx-wrap {
+  display: block;
+  height: 112px;
+  margin: 4px 0 6px;
+  border: 1px solid rgba(143, 176, 255, 0.1);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(61, 107, 255, 0.12), transparent 70%),
+    rgba(8, 9, 12, 0.55);
+  overflow: hidden;
+}
+
+.fx {
+  width: 100%;
+  height: 100%;
+}
+
+.fx * {
+  animation-play-state: paused;
+}
+
+.is-front .fx * {
+  animation-play-state: running;
+}
+
+/* 1 · AllAIs: modelos que convergen */
+.fx-allais .fx-link {
+  stroke: #8fb0ff;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  animation: fx-dash 1.2s linear infinite;
+}
+
+.fx-allais .fx-node {
+  fill: #1a1e26;
+  stroke: #8fb0ff;
+  stroke-width: 2;
+  animation: fx-pulse-node 2s ease-in-out infinite;
+}
+
+.fx-allais .fx-hub { fill: #3d6bff; }
+.fx-allais .fx-hub-ring {
+  fill: none;
+  stroke: #8fb0ff;
+  stroke-width: 2;
+  transform-origin: 100px 60px;
+  animation: fx-ring 1.8s ease-out infinite;
+}
+.fx-allais .fx-hub-text { fill: #fff; font-size: 12px; font-weight: 800; }
+
+@keyframes fx-dash { to { stroke-dashoffset: -20; } }
+@keyframes fx-pulse-node { 50% { fill: #3d6bff; } }
+@keyframes fx-ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.4); opacity: 0; } }
+
+/* 2 · Cash-ito: barras que crecen y monedas */
+.fx-cash .fx-bar {
+  fill: rgba(61, 107, 255, 0.55);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: fx-grow 2.4s cubic-bezier(.16,1,.3,1) infinite;
+}
+.fx-cash .fx-trend {
+  fill: none;
+  stroke: #4ade80;
+  stroke-width: 2.5;
+  stroke-dasharray: 200;
+  animation: fx-draw 2.4s ease-in-out infinite;
+}
+.fx-cash .fx-coin {
+  fill: #f0b45a;
+  animation: fx-drop 1.6s ease-in infinite;
+}
+@keyframes fx-grow { 0% { transform: scaleY(0.1); } 40%, 100% { transform: scaleY(1); } }
+@keyframes fx-draw { from { stroke-dashoffset: 200; } 60%, to { stroke-dashoffset: 0; } }
+@keyframes fx-drop { 0% { transform: translateY(-20px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(70px); opacity: 0; } }
+
+/* 3 · EasyMeet: agenda que se completa en cascada */
+.fx-meet .fx-day rect {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: rgba(143, 176, 255, 0.25);
+}
+.fx-meet .fx-day path {
+  fill: none;
+  stroke: #4ade80;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+}
+.fx-meet .fx-day rect {
+  animation: fx-day-box 3s ease-in-out infinite;
+  animation-delay: inherit;
+}
+.fx-meet .fx-day path {
+  animation: fx-day-check 3s ease-in-out infinite;
+  animation-delay: inherit;
+}
+@keyframes fx-day-box { 0%, 20% { fill: rgba(255, 255, 255, 0.04); } 40%, 80% { fill: rgba(61, 107, 255, 0.35); } 100% { fill: rgba(255, 255, 255, 0.04); } }
+@keyframes fx-day-check { 0%, 25% { stroke-dashoffset: 22; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 22; } }
+
+/* 4 · InQilinos: torre isométrica que se ilumina */
+.fx-inq {
+  display: grid;
+  place-items: center;
+  perspective: 500px;
+}
+.fx-tower {
+  position: relative;
+  width: 92px;
+  height: 58px;
+  transform: rotateX(58deg) rotateZ(-40deg);
+  transform-style: preserve-3d;
+  animation: fx-tower 10s linear infinite;
+}
+.fx-floor {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(143, 176, 255, 0.45);
+  background: rgba(30, 36, 52, 0.75);
+  transform: translateZ(calc(var(--f) * 15px));
+  box-shadow: 0 0 14px rgba(61, 107, 255, 0.25);
+}
+.fx-floor i {
+  background: rgba(255, 255, 255, 0.08);
+  animation: fx-window 3.2s ease-in-out infinite;
+}
+@keyframes fx-tower { to { transform: rotateX(58deg) rotateZ(320deg); } }
+@keyframes fx-window { 0%, 30% { background: rgba(255, 255, 255, 0.08); } 50%, 85% { background: #f0b45a; box-shadow: 0 0 8px #f0b45a; } 100% { background: rgba(255, 255, 255, 0.08); } }
+
+/* 5 · FaceR: malla facial con láser */
+.fx-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.fx-face svg {
+  height: 100%;
+}
+.fx-face .fx-face-outline { fill: rgba(61, 107, 255, 0.08); stroke: #8fb0ff; stroke-width: 1.4; }
+.fx-face .fx-mesh { fill: none; stroke: rgba(143, 176, 255, 0.28); stroke-width: 0.7; }
+.fx-face .fx-landmark { fill: #4ade80; opacity: 0; animation: fx-land 3s ease-out infinite; }
+.fx-face .fx-frame { fill: none; stroke: #8fb0ff; stroke-width: 2; }
+.fx-laser {
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  height: 2px;
+  background: #4ade80;
+  box-shadow: 0 0 14px 4px rgba(74, 222, 128, 0.55);
+  animation: fx-laser 3s ease-in-out infinite;
+}
+.fx-verified {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #0b0c0f;
+  background: #4ade80;
+  font-size: 0.68rem;
+  font-weight: 900;
+  opacity: 0;
+  animation: fx-ok 3s ease-out infinite;
+}
+@keyframes fx-laser { 0% { top: 12%; } 50% { top: 85%; } 100% { top: 12%; } }
+@keyframes fx-land { 0%, 15% { opacity: 0; } 30%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fx-ok { 0%, 55% { opacity: 0; transform: scale(0.6); } 65%, 92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+
+/* 6 · Delitos-SESNSP: radar con mapa de calor */
+.fx-radar {
+  position: relative;
+}
+.fx-radar svg {
+  width: 100%;
+  height: 100%;
+}
+.fx-radar .fx-radar-ring { fill: none; stroke: rgba(143, 176, 255, 0.18); }
+.fx-radar .fx-heat {
+  fill: rgba(239, 68, 68, 0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fx-heat 2.8s ease-out infinite;
+}
+.fx-radar .fx-dot { fill: #fca5a5; }
+.fx-sweep {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150px;
+  height: 150px;
+  margin: -75px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(143, 176, 255, 0.55), transparent 25%);
+  mask-image: radial-gradient(circle, #000 60%, transparent 62%);
+  animation: fx-sweep 2.8s linear infinite;
+}
+@keyframes fx-heat { 0% { transform: scale(0.2); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes fx-sweep { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx *, .orb-card-glow { animation: none !important; }
+}
