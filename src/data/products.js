@@ -13,7 +13,7 @@ export const productVisuals = {
   AllAIs: { slug: 'allais', accent: '#94f2ff', glow: 'rgba(148, 242, 255, 0.4)' },
   'Cash-ito': { slug: 'cashito', accent: '#22c55e', glow: 'rgba(34, 197, 94, 0.42)' },
   InQilinos: { slug: 'inqilinos', accent: '#f59e0b', glow: 'rgba(245, 158, 11, 0.42)' },
-  'Delitos-SESNSP': { slug: 'delitos-sesnsp', accent: '#3b82f6', glow: 'rgba(59, 130, 246, 0.48)' },
+  'Dashboard Delitos': { slug: 'delitos-sesnsp', accent: '#3b82f6', glow: 'rgba(59, 130, 246, 0.48)' },
   'Lukas Portfolio': { slug: 'lukas-portfolio', accent: '#a78bfa', glow: 'rgba(167, 139, 250, 0.42)' },
   'La Cantina Artesanal': { slug: 'la-cantina-artesanal', accent: '#eab308', glow: 'rgba(234, 179, 8, 0.42)' },
   'La Camionera': { slug: 'la-camionera', accent: '#ef4444', glow: 'rgba(239, 68, 68, 0.42)' },
@@ -46,7 +46,7 @@ export const products = [
     value: { es: 'Reúne la mejor IA disponible en un espacio de trabajo profesional.', en: 'Brings the best available AI into one professional workspace.' },
   },
   {
-    name: 'Delitos-SESNSP',
+    name: 'Dashboard Delitos',
     category: { es: 'Seguridad pública y datos', en: 'Public security and data' },
     problem: { es: 'Bases de incidencia delictiva difíciles de leer para comparación territorial y temporal.', en: 'Crime incidence datasets that are difficult to read across territory and time.' },
     solution: { es: 'Dashboard para explorar delitos, tendencias, entidades y categorías de alto impacto.', en: 'A dashboard to explore crimes, trends, states and high-impact categories.' },

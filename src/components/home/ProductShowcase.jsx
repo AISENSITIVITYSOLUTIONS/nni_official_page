@@ -22,11 +22,11 @@ const ICONS = {
   EasyMeet: Ticket,
   InQilinos: HomeIcon,
   FaceR: Fingerprint,
-  'Delitos-SESNSP': BarChart3,
+  'Dashboard Delitos': BarChart3,
 }
 
-const GRID = ['AllAIs', 'FaceR', 'Cash-ito', 'InQilinos', 'Delitos-SESNSP', 'EasyMeet']
-const CLIENTS = ['Z e-Scooters', 'La Cantina Artesanal', 'La Camionera', 'Lukas Beeckman', 'Delitos-SESNSP', 'FaceR']
+const GRID = ['AllAIs', 'FaceR', 'Cash-ito', 'InQilinos', 'Dashboard Delitos', 'EasyMeet']
+const CLIENTS = ['Z e-Scooters', 'La Cantina Artesanal', 'La Camionera', 'Lukas Beeckman', 'Dashboard Delitos', 'FaceR']
 
 const COPY = {
   es: {
