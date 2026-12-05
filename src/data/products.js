@@ -58,27 +58,27 @@ export const products = [
   },
   {
     name: 'EasyMeet',
-    category: { es: 'Productividad institucional', en: 'Institutional productivity' },
+    category: { es: 'Monetización de encuentros', en: 'Monetized meetups' },
     problem: {
-      es: 'Reuniones, acuerdos y seguimiento dispersos entre mensajes, minutas y recordatorios.',
-      en: 'Meetings, agreements and follow-up dispersed across messages, minutes and reminders.',
+      es: 'Organizadores de catas, talleres, clubes y experiencias que llenan cupos a mano por mensajes, cobran como pueden y no saben quién sí va a llegar.',
+      en: 'Organizers of tastings, workshops, clubs and experiences who fill seats by hand over messages, collect however they can and never know who will actually show up.',
     },
     solution: {
-      es: 'Experiencia para organizar reuniones, acuerdos, responsables y trazabilidad de tareas.',
-      en: 'An experience to organize meetings, agreements, owners and task traceability.',
+      es: 'App para crear encuentros con costo, cupo y público; la IA los recomienda a quienes comparten intereses, ordena las solicitudes y confirma a los asistentes desde un panel del organizador.',
+      en: 'An app to create meetups with a price, capacity and audience; AI recommends them to people with matching interests, sorts requests and confirms attendees from an organizer dashboard.',
     },
     tech: {
-      es: ['IA asistida', 'Flujos de trabajo', 'Gestión de acuerdos'],
-      en: ['AI assistance', 'Workflows', 'Agreement management'],
+      es: ['Recomendación por intereses', 'Cupo y costo por encuentro', 'Panel del organizador'],
+      en: ['Interest matching', 'Capacity and pricing', 'Organizer dashboard'],
     },
     users: {
-      es: 'Equipos directivos, consultorías, coordinación académica y grupos de proyecto.',
-      en: 'Executive teams, consulting groups, academic coordination and project teams.',
+      es: 'Organizadores de experiencias, talleres, catas, clubes y comunidades que quieren cobrar por sus encuentros.',
+      en: 'Organizers of experiences, workshops, tastings, clubs and communities who want to charge for their meetups.',
     },
     status: { es: 'Prototipo conceptual', en: 'Concept prototype' },
     value: {
-      es: 'Reduce pérdida de acuerdos y convierte reuniones en seguimiento accionable.',
-      en: 'Reduces lost agreements and turns meetings into actionable follow-up.',
+      es: 'Convierte una comunidad en ingresos: encuentros con cupo lleno, cobrados y con asistentes confirmados.',
+      en: 'Turns a community into revenue: meetups at full capacity, paid for, with confirmed attendees.',
     },
     href: 'https://easymeet-admin.nni.ai/',
   },
