@@ -130,3 +130,141 @@ export function FaceRFx({ t }) {
     </div>
   )
 }
+
+export function InQilinosFx({ t }) {
+  return (
+    <div className="fx fx-inq2">
+      <div className="iq-head">
+        <span>{t.collected}</span>
+        <span className="iq-bar">
+          <i />
+        </span>
+        <b className="iq-pct" />
+      </div>
+      <div className="iq-list">
+        {t.units.map(([unit, kind], i) => (
+          <div key={unit} className="iq-row" style={{ '--i': i }}>
+            <span className="iq-unit">
+              <i>{unit.split(' ')[1]}</i>
+              <span>
+                {unit}
+                <em>{kind}</em>
+              </span>
+            </span>
+            <span className="iq-status">
+              <b className="iq-s0">{t.pending}</b>
+              <b className="iq-s1">{t.reminded}</b>
+              <b className="iq-s2">✓ {t.paid}</b>
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="iq-ticket">
+        <span className="iq-ticket-name">⚑ {t.ticket}</span>
+        <span className="iq-steps">
+          {t.ticketSteps.map((step, i) => (
+            <span key={step} className="iq-step" style={{ '--i': i }}>
+              <i />
+              {step}
+            </span>
+          ))}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+const HEX_ROWS = 5
+const HEX_COLS = 8
+const HEAT = [
+  0, 1, 1, 2, 1, 0, 0, 1,
+  1, 2, 3, 2, 1, 1, 0, 0,
+  0, 2, 3, 4, 3, 2, 1, 0,
+  1, 1, 2, 3, 2, 1, 1, 0,
+  0, 0, 1, 1, 2, 1, 0, 0,
+]
+
+export function DelitosFx({ t }) {
+  return (
+    <div className="fx fx-sesnsp">
+      <div className="ss-map">
+        <span className="ss-title">{t.hexTitle}</span>
+        <div className="ss-hexes">
+          {Array.from({ length: HEX_ROWS }, (_, r) => (
+            <div key={r} className="ss-hex-row" style={{ '--r': r }}>
+              {Array.from({ length: HEX_COLS }, (_, c) => {
+                const level = HEAT[r * HEX_COLS + c]
+                return <i key={c} className={`ss-hex h${level}`} style={{ '--d': `${(r + c) * 0.08}s` }} />
+              })}
+            </div>
+          ))}
+        </div>
+        <span className="ss-scan" />
+      </div>
+      <div className="ss-side">
+        <div className="ss-trend">
+          <span className="ss-title">{t.trend}</span>
+          <svg viewBox="0 0 160 60" preserveAspectRatio="none">
+            <polyline points="0,46 20,44 40,47 60,40 80,42 100,38 120,36 140,14 160,20" className="ss-line" pathLength="100" />
+            <circle cx="140" cy="14" r="4" className="ss-peak" />
+          </svg>
+          <span className="ss-alert">▲ {t.alert}</span>
+        </div>
+        <div className="ss-cats">
+          {t.cats.map(([name, v], i) => (
+            <span key={name} className="ss-cat" style={{ '--v': `${v}%`, '--i': i }}>
+              <em>{name}</em>
+              <b />
+            </span>
+          ))}
+        </div>
+        <span className="ss-sample">{t.sample}</span>
+      </div>
+    </div>
+  )
+}
+
+const PEOPLE = ['L', 'M', 'A']
+
+export function EasyMeetFx({ t }) {
+  return (
+    <div className="fx fx-meet2">
+      <div className="em-left">
+        <span className="em-live">
+          <i /> {t.live}
+        </span>
+        <div className="em-people">
+          {PEOPLE.map((p, i) => (
+            <span key={p} className="em-person" style={{ '--i': i }}>
+              {p}
+              <span className="em-wave">
+                <i />
+                <i />
+                <i />
+              </span>
+            </span>
+          ))}
+        </div>
+        <div className="em-transcript">
+          {t.transcript.map((line, i) => (
+            <p key={line} style={{ '--i': i }}>
+              {line}
+            </p>
+          ))}
+        </div>
+      </div>
+      <div className="em-right">
+        <span className="em-title">✦ {t.agreements}</span>
+        {t.items.map(([what, who, when], i) => (
+          <div key={what} className="em-item" style={{ '--i': i }}>
+            <span className="em-check">✓</span>
+            <span className="em-what">{what}</span>
+            <span className="em-who">{who}</span>
+            <span className="em-when">{when}</span>
+          </div>
+        ))}
+        <span className="em-synced">📅 {t.synced}</span>
+      </div>
+    </div>
+  )
+}

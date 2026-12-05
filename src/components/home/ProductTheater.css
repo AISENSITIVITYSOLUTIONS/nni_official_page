@@ -371,4 +371,3 @@
 @media (prefers-reduced-motion: reduce) {
   .th-3d, .th-panel::before, .th-live i { animation: none; }
 }
-.th-panel .fx-tower { scale: 1.9; }
