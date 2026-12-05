@@ -224,46 +224,74 @@ export function DelitosFx({ t }) {
   )
 }
 
-const PEOPLE = ['L', 'M', 'A']
+const SEATS = 20
+const FILLED = 18
 
 export function EasyMeetFx({ t }) {
+  const e = t.em
   return (
-    <div className="fx fx-meet2">
-      <div className="em-left">
-        <span className="em-live">
-          <i /> {t.live}
-        </span>
-        <div className="em-people">
-          {PEOPLE.map((p, i) => (
-            <span key={p} className="em-person" style={{ '--i': i }}>
-              {p}
-              <span className="em-wave">
-                <i />
-                <i />
-                <i />
-              </span>
-            </span>
-          ))}
+    <div className="fx fx-meet3">
+      <div className="mt-card">
+        <div className="mt-cover">
+          <span className="mt-glow" />
+          <span className="mt-glass mt-glass-a" />
+          <span className="mt-glass mt-glass-b" />
+          <span className="mt-trend">
+            <i /> {e.trending}
+          </span>
+          <span className="mt-price">
+            {e.price} <small>MXN · {e.perSeat}</small>
+          </span>
         </div>
-        <div className="em-transcript">
-          {t.transcript.map((line, i) => (
-            <p key={line} style={{ '--i': i }}>
-              {line}
-            </p>
-          ))}
+        <div className="mt-body">
+          <strong className="mt-title">{e.title}</strong>
+          <span className="mt-meta">{e.meta}</span>
+          <div className="mt-tags">
+            {e.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+          <div className="mt-seats">
+            <div className="mt-dots">
+              {Array.from({ length: SEATS }, (_, i) => (
+                <i key={i} className={i < FILLED ? 'is-on' : ''} style={{ '--i': i }} />
+              ))}
+            </div>
+            <span className="mt-count">
+              <b className="mt-num" />/{SEATS} {e.seats}
+            </span>
+          </div>
         </div>
       </div>
-      <div className="em-right">
-        <span className="em-title">✦ {t.agreements}</span>
-        {t.items.map(([what, who, when], i) => (
-          <div key={what} className="em-item" style={{ '--i': i }}>
-            <span className="em-check">✓</span>
-            <span className="em-what">{what}</span>
-            <span className="em-who">{who}</span>
-            <span className="em-when">{when}</span>
+      <div className="mt-panel">
+        <span className="mt-label">{e.panel}</span>
+        <div className="mt-income">
+          <span>{e.income}</span>
+          <strong>
+            $<b className="mt-money" />
+            <small>MXN</small>
+          </strong>
+          <svg viewBox="0 0 200 40" preserveAspectRatio="none" className="mt-spark">
+            <path d="M0 36 L30 33 L60 30 L90 24 L120 19 L150 12 L180 7 L200 4" pathLength="100" />
+          </svg>
+        </div>
+        <span className="mt-label mt-label-ai">✦ {e.requests}</span>
+        {e.people.map(([name, why, match], i) => (
+          <div key={name} className="mt-req" style={{ '--i': i }}>
+            <span className="mt-avatar">{name[0]}</span>
+            <span className="mt-who">
+              {name}
+              <em>{why}</em>
+            </span>
+            <span className="mt-match">{match}</span>
+            <span className="mt-status">
+              <span className="mt-s1">{e.pending}</span>
+              <span className="mt-s2">✓ {e.confirmed}</span>
+            </span>
           </div>
         ))}
-        <span className="em-synced">📅 {t.synced}</span>
+        <span className="mt-tip">{e.tip}</span>
+        <span className="mt-sample">{e.sample}</span>
       </div>
     </div>
   )

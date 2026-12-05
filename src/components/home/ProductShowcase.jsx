@@ -3,7 +3,7 @@ import {
   ArrowRight,
   BarChart3,
   Bot,
-  CalendarCheck,
+  Ticket,
   Fingerprint,
   Home as HomeIcon,
   Layers,
@@ -19,7 +19,7 @@ import './ProductShowcase.css'
 const ICONS = {
   AllAIs: Layers,
   'Cash-ito': Wallet,
-  EasyMeet: CalendarCheck,
+  EasyMeet: Ticket,
   InQilinos: HomeIcon,
   FaceR: Fingerprint,
   'Delitos-SESNSP': BarChart3,

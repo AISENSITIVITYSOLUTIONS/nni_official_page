@@ -42,7 +42,7 @@ const COPY = {
         verb: 'Resume',
         title: 'Cada reunión termina con acuerdos claros',
         text: 'La IA escucha, resume y asigna responsables y fechas. Nadie vuelve a preguntar «¿qué quedamos?».',
-        product: 'EasyMeet',
+        product: 'Proyectos a la medida NNI',
       },
     ],
     chat: [
@@ -111,7 +111,7 @@ const COPY = {
         verb: 'Summarizes',
         title: 'Every meeting ends with clear agreements',
         text: 'AI listens, summarizes and assigns owners and dates. Nobody asks “what did we agree?” again.',
-        product: 'EasyMeet',
+        product: 'NNI custom projects',
       },
     ],
     chat: [
