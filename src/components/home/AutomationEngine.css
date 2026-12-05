@@ -385,3 +385,35 @@
     animation: none;
   }
 }
+
+/* Hero: texto más compacto para dar protagonismo al motor */
+@media (min-width: 1081px) {
+  .home-page .home-hero {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 44px;
+  }
+  .home-page .home-hero .hero-copy h1 {
+    font-size: clamp(2.1rem, 3.2vw, 3.1rem);
+  }
+  .home-page .home-hero .hero-lead {
+    font-size: 0.97rem;
+    line-height: 1.65;
+    max-width: 30rem;
+  }
+  .home-page .home-hero .engine {
+    padding: 28px;
+  }
+  .home-page .home-hero .engine-body {
+    grid-template-columns: minmax(0, 1fr) 180px minmax(0, 1fr);
+    gap: 16px;
+    min-height: 340px;
+  }
+  .home-page .home-hero .engine-core {
+    width: 170px;
+    height: 170px;
+  }
+  .home-page .home-hero .engine-chip {
+    padding: 14px 14px;
+    font-size: 0.9rem;
+  }
+}
