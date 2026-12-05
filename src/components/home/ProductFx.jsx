@@ -1,53 +1,9 @@
+import { AllAIsFx, CashitoFx, FaceRFx } from './ProductFxPremium'
+import { FX_TEXT } from './fxText'
 import './ProductFx.css'
 
 // Visual animado propio de cada producto. Cada uno sube un escalón de espectacularidad.
 // Las animaciones solo corren en la ficha que está de frente (clase .is-front en el contenedor).
-
-function AllAIsFx() {
-  const nodes = [
-    [20, 22],
-    [20, 98],
-    [180, 22],
-    [180, 98],
-  ]
-  return (
-    <svg viewBox="0 0 200 120" className="fx fx-allais">
-      {nodes.map(([x, y], i) => (
-        <g key={i}>
-          <line x1={x} y1={y} x2="100" y2="60" className="fx-link" style={{ animationDelay: `${i * 0.25}s` }} />
-          <circle cx={x} cy={y} r="9" className="fx-node" style={{ animationDelay: `${i * 0.25}s` }} />
-        </g>
-      ))}
-      <circle cx="100" cy="60" r="18" className="fx-hub" />
-      <circle cx="100" cy="60" r="18" className="fx-hub-ring" />
-      <text x="100" y="64" textAnchor="middle" className="fx-hub-text">AI</text>
-    </svg>
-  )
-}
-
-function CashitoFx() {
-  const bars = [34, 52, 44, 70, 62, 88]
-  return (
-    <svg viewBox="0 0 200 120" className="fx fx-cash">
-      {bars.map((h, i) => (
-        <rect
-          key={i}
-          x={18 + i * 29}
-          y={110 - h}
-          width="18"
-          height={h}
-          rx="4"
-          className="fx-bar"
-          style={{ animationDelay: `${i * 0.12}s` }}
-        />
-      ))}
-      <polyline points="27,80 56,62 85,70 114,44 143,52 172,26" className="fx-trend" />
-      {[0, 1, 2].map((i) => (
-        <circle key={i} cx={60 + i * 50} cy="16" r="7" className="fx-coin" style={{ animationDelay: `${i * 0.5}s` }} />
-      ))}
-    </svg>
-  )
-}
 
 function EasyMeetFx() {
   return (
@@ -78,34 +34,6 @@ function InQilinosFx() {
           </div>
         ))}
       </div>
-    </div>
-  )
-}
-
-function FaceRFx() {
-  return (
-    <div className="fx fx-face">
-      <svg viewBox="0 0 120 120">
-        <ellipse cx="60" cy="58" rx="30" ry="38" className="fx-face-outline" />
-        {[...Array(6)].map((_, i) => (
-          <ellipse key={`h${i}`} cx="60" cy="58" rx={30 - i * 5} ry="38" className="fx-mesh" />
-        ))}
-        {[...Array(6)].map((_, i) => (
-          <line key={`v${i}`} x1="30" x2="90" y1={28 + i * 12} y2={28 + i * 12} className="fx-mesh" />
-        ))}
-        {[
-          [48, 50],
-          [72, 50],
-          [60, 64],
-          [50, 80],
-          [70, 80],
-        ].map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="2.6" className="fx-landmark" style={{ animationDelay: `${0.6 + i * 0.15}s` }} />
-        ))}
-        <path d="M14 22 V10 H26 M94 10 H106 V22 M106 98 V110 H94 M26 110 H14 V98" className="fx-frame" />
-      </svg>
-      <span className="fx-laser" />
-      <span className="fx-verified">✓ ID</span>
     </div>
   )
 }
@@ -149,11 +77,11 @@ const FX = {
   'Delitos-SESNSP': DelitosFx,
 }
 
-export default function ProductFx({ name }) {
+export default function ProductFx({ name, lang = 'es' }) {
   const Fx = FX[name]
   return Fx ? (
-    <span className="fx-wrap" aria-hidden="true">
-      <Fx />
+    <span className={`fx-wrap fx-wrap-${name.toLowerCase().replace(/[^a-z]/g, '')}`} aria-hidden="true">
+      <Fx t={FX_TEXT[lang] ?? FX_TEXT.es} />
     </span>
   ) : null
 }

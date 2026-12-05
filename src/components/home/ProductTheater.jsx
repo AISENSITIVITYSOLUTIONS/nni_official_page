@@ -67,7 +67,7 @@ function Scene({ item, index, labels }) {
               <i /> IA
             </span>
           </div>
-          <ProductFx name={item.name} />
+          <ProductFx name={item.name} lang={item.lang} />
         </div>
         {item.tech.slice(0, 3).map((t, i) => (
           <motion.span

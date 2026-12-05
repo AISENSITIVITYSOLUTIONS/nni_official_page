@@ -249,7 +249,7 @@
 .th-chip svg { color: #8fb0ff; }
 
 .th-chip-0 { top: -18px; left: -40px; transform: translateZ(110px); }
-.th-chip-1 { top: 44%; right: 6px; transform: translateZ(150px); }
+.th-chip-1 { top: -18px; right: 30px; transform: translateZ(150px); }
 .th-chip-2 { bottom: -18px; left: 12%; transform: translateZ(90px); }
 
 .th-shadow {

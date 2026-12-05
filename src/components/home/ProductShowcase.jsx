@@ -25,7 +25,7 @@ const ICONS = {
   'Delitos-SESNSP': BarChart3,
 }
 
-const GRID = ['AllAIs', 'Cash-ito', 'EasyMeet', 'InQilinos', 'FaceR', 'Delitos-SESNSP']
+const GRID = ['AllAIs', 'FaceR', 'Cash-ito', 'InQilinos', 'Delitos-SESNSP', 'EasyMeet']
 const CLIENTS = ['Z e-Scooters', 'La Cantina Artesanal', 'La Camionera', 'Lukas Beeckman', 'Delitos-SESNSP', 'FaceR']
 
 const COPY = {
@@ -105,6 +105,7 @@ export default function ProductShowcase({ language = 'es' }) {
     problem: p.problem[language],
     solution: p.solution[language],
     tech: p.tech[language],
+    lang: language,
     label: p.interest ? p.interest[language] : copy.open,
     to: p.interest ? `/interes?origen=${p.interest.origen}` : p.href ? null : '/productos',
     href: p.href,
