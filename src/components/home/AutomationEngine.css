@@ -389,8 +389,15 @@
 /* Hero: texto más compacto para dar protagonismo al motor */
 @media (min-width: 1081px) {
   .home-page .home-hero {
-    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-    gap: 44px;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+    gap: 56px;
+  }
+  /* Animación a la izquierda, texto a la derecha */
+  .home-page .home-hero .hero-engine { grid-column: 1; grid-row: 1; }
+  .home-page .home-hero .hero-copy { grid-column: 2; grid-row: 1; }
+  .home-page .home-hero .hero-orb { right: auto; left: 2%; }
+  .home-page .home-hero .hero-grid {
+    mask-image: radial-gradient(ellipse 70% 60% at 38% 45%, #000 30%, transparent 78%);
   }
   .home-page .home-hero .hero-copy h1 {
     font-size: clamp(2.1rem, 3.2vw, 3.1rem);
