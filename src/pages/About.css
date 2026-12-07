@@ -1,82 +1,466 @@
+/* ——— Nosotros · Grafito & Cobalto ——— */
+
+.about-page {
+  --a-line: rgba(143, 176, 255, 0.14);
+  --a-line-hot: rgba(143, 176, 255, 0.42);
+  --a-card: linear-gradient(160deg, rgba(26, 29, 36, 0.9), rgba(13, 15, 19, 0.82));
+}
+
+.about-page .spot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.about-page .spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(61, 107, 255, 0.2), transparent 60%);
+  opacity: 0;
+  transition: opacity 260ms;
+}
+
+.about-page .spot:hover::before {
+  opacity: 1;
+}
+
+/* Hero */
+.about-hero {
+  position: relative;
+  max-width: 980px;
+  margin-bottom: 72px;
+}
+
+.about-hero-glow {
+  position: absolute;
+  z-index: -1;
+  top: -140px;
+  left: -10%;
+  width: min(720px, 90vw);
+  height: 420px;
+  background: radial-gradient(closest-side, rgba(61, 107, 255, 0.22), transparent);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.about-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.about-accent {
+  background: linear-gradient(100deg, #ffffff 0%, #8fb0ff 45%, #3d6bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-lead {
+  max-width: 46rem;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.about-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 40px 0 0;
+}
+
+.about-stats > div {
+  min-width: 150px;
+  padding: 16px 22px;
+  border: 1px solid var(--a-line);
+  border-radius: 14px;
+  background: rgba(17, 19, 24, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.about-stats dt {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-stats dd {
+  margin: 6px 0 0;
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Capacidad institucional */
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: end;
+  padding: 44px 0;
+  border-block: 1px solid var(--a-line);
+}
+
+.about-intro h2,
+.about-section-head h2,
+.about-cta h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  font-weight: 650;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.about-intro > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.06rem;
+  line-height: 1.8;
+}
+
+/* Áreas */
+.about-areas {
+  margin: 84px 0 0;
+}
+
+.about-areas-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.about-area {
+  min-height: 250px;
+  padding: 24px 22px;
+  border: 1px solid var(--a-line);
+  border-radius: 16px;
+  background: var(--a-card);
+  transition: border-color 260ms, transform 260ms;
+}
+
+.about-area:hover {
+  border-color: var(--a-line-hot);
+  transform: translateY(-4px);
+}
+
+.about-area-index {
+  display: block;
+  color: rgba(143, 176, 255, 0.55);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.about-area-icon {
+  display: block;
+  margin: 22px 0 18px;
+  color: var(--cyan);
+}
+
+.about-area h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+
+.about-area p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Equipo */
+.about-team {
+  margin-top: 96px;
+}
+
+.about-section-head {
+  max-width: 760px;
+  margin-bottom: 30px;
+}
+
 .about-page .team-grid {
-  max-width: 1120px;
-  margin-inline: auto;
+  display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
+  max-width: none;
 }
 
 .about-page .team-card {
   display: flex;
-  min-height: 100%;
-  padding: 0;
   flex-direction: column;
-  overflow: hidden;
-  border-color: rgba(108, 150, 255, 0.2);
-  border-radius: 14px;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(108, 150, 255, 0.12), transparent 32%),
-    linear-gradient(145deg, rgba(20, 35, 56, 0.92), rgba(7, 17, 31, 0.78));
+  padding: 0;
+  border: 1px solid var(--a-line);
+  border-radius: 18px;
+  background: var(--a-card);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  transition: border-color 300ms, transform 300ms, box-shadow 300ms;
 }
 
-.about-page .team-card .team-portrait {
+.about-page .team-card:hover {
+  border-color: var(--a-line-hot);
+  transform: translateY(-6px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(61, 107, 255, 0.12), 0 18px 60px rgba(61, 107, 255, 0.16);
+}
+
+.team-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #15181e;
+}
+
+.team-photo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  background: linear-gradient(180deg, transparent, rgba(13, 15, 19, 0.88));
+  pointer-events: none;
+}
+
+.about-page .team-portrait {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 4.75;
-  height: auto;
+  height: 100%;
   object-fit: cover;
-  object-position: center top;
-  border-bottom: 1px solid rgba(108, 150, 255, 0.18);
+  object-position: center 18%;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 700ms;
+  filter: saturate(0.96);
 }
 
-.about-page .team-card h2,
-.about-page .team-card p {
-  padding-inline: 18px;
+.about-page .team-card:hover .team-portrait {
+  transform: scale(1.04);
+  filter: saturate(1.05);
 }
 
-.about-page .team-card h2 {
-  margin: 16px 0 7px;
-  font-size: clamp(1.05rem, 1.45vw, 1.24rem);
+.team-badge {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  padding: 6px 11px;
+  border: 1px solid rgba(143, 176, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(10, 11, 14, 0.62);
+  backdrop-filter: blur(8px);
+  color: #dce6ff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.about-page .team-card p {
-  margin: 0 0 20px;
-  font-size: 0.94rem;
+.team-info {
+  position: relative;
+  z-index: 2;
+  margin-top: -34px;
+  padding: 0 20px 22px;
+}
+
+.team-info h3,
+.network-card h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 1.12rem;
+  line-height: 1.2;
+}
+
+.team-info p,
+.network-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
   line-height: 1.55;
 }
 
-.about-page .team-card:not(:has(.team-portrait)) {
-  min-height: 148px;
-  justify-content: center;
-  padding-block: 6px;
+/* Red de especialistas */
+.about-network-head {
+  margin-top: 72px;
+}
+
+.network-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.network-card {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid var(--a-line);
+  border-radius: 16px;
+  background: var(--a-card);
+  transition: border-color 260ms, transform 260ms;
+}
+
+.network-card:hover {
+  border-color: var(--a-line-hot);
+  transform: translateY(-3px);
+}
+
+.network-monogram {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(143, 176, 255, 0.45);
   background:
-    radial-gradient(circle at 18% 0%, rgba(108, 150, 255, 0.1), transparent 34%),
-    linear-gradient(145deg, rgba(14, 28, 48, 0.82), rgba(12, 13, 17, 0.68));
+    radial-gradient(circle at 30% 25%, rgba(143, 176, 255, 0.35), transparent 60%),
+    linear-gradient(145deg, rgba(61, 107, 255, 0.45), rgba(17, 19, 24, 0.9));
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
 }
 
-.about-page .team-card:not(:has(.team-portrait)) h2 {
-  margin-top: 12px;
+/* CTA */
+.about-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 96px 0 40px;
+  padding: 44px;
+  overflow: hidden;
+  border: 1px solid rgba(143, 176, 255, 0.26);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(61, 107, 255, 0.32), transparent 42%),
+    linear-gradient(140deg, #161a22, #0d0f13);
 }
 
-@media (max-width: 1100px) {
+.about-cta h2 {
+  max-width: 34rem;
+}
+
+.about-cta .primary-button {
+  flex: none;
+}
+
+/* Responsive */
+@media (max-width: 1180px) {
+  .about-areas-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .about-page .team-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 760px) {
-  .about-page .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+@media (max-width: 860px) {
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
-  .about-page .team-card h2,
-  .about-page .team-card p {
-    padding-inline: 16px;
+  .about-areas-grid,
+  .about-page .team-grid,
+  .network-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 24px;
   }
 }
 
-@media (max-width: 520px) {
-  .about-page .team-grid {
+@media (max-width: 560px) {
+  .about-hero {
+    margin-bottom: 48px;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .about-stats > div {
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .about-stats dt {
+    font-size: 1.5rem;
+  }
+
+  .about-stats dd {
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+  }
+
+  .about-areas-grid,
+  .network-grid {
     grid-template-columns: 1fr;
+  }
+
+  .about-area {
+    min-height: 0;
+  }
+
+  .about-page .team-grid {
+    gap: 12px;
+  }
+
+  .team-info {
+    margin-top: -26px;
+    padding: 0 12px 14px;
+  }
+
+  .team-info h3 {
+    font-size: 0.98rem;
+  }
+
+  .team-info p {
+    font-size: 0.8rem;
+  }
+
+  .about-areas,
+  .about-team {
+    margin-top: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .team-card,
+  .about-page .team-portrait,
+  .about-area,
+  .network-card {
+    transition: none;
+  }
+
+  .about-page .team-card:hover,
+  .about-area:hover,
+  .network-card:hover {
+    transform: none;
+  }
+
+  .about-page .team-card:hover .team-portrait {
+    transform: none;
   }
 }
