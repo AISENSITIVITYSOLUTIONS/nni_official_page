@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { track } from '../../lib/analytics'
 import { ArrowRight, ArrowUpRight, RefreshCw } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { initFp3d } from '../../utils/fp3d'
@@ -55,7 +56,10 @@ export default function ProductFlipCard({ product, visual, index, tone, language
     return () => motion.destroy()
   }, [])
 
-  const toggle = () => setFlipped((value) => !value)
+  const toggle = () => {
+    if (!flipped) track('select_content', { content_type: 'producto', item_id: product.name })
+    setFlipped((value) => !value)
+  }
 
   const onKeyDown = (event) => {
     if (event.key === 'Enter' || event.key === ' ') {

@@ -1,12 +1,9 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../../i18n/language'
+import { track } from '../../lib/analytics'
+import { INTEREST_ENDPOINT } from '../../lib/forms'
 import './InterestForm.css'
-
-// La URL es pública (viaja en el JS del sitio); .env permite sustituirla sin tocar código.
-const ENDPOINT =
-  import.meta.env.VITE_INTEREST_FORM_ENDPOINT ||
-  'https://script.google.com/macros/s/AKfycbwFg1Xej6YAS6kenoyBDt6j6Du6nKEaspXp1XpOM5ZVClhpAQbAWvuf3sV2_soiwr4p/exec'
 
 const COPY = {
   es: {
@@ -29,7 +26,7 @@ const COPY = {
     products: {
       allais: { label: 'AllAIs', sub: 'Acceso anticipado', title: 'Solicite acceso anticipado a AllAIs.', lead: 'Una sola interfaz para trabajar con los principales modelos de IA. Le enviaremos su código de invitación por correo.', status: 'Acceso anticipado', cta: 'Solicitar acceso', done: 'Le enviaremos su código de invitación de AllAIs al correo registrado.' },
       cashito: { label: 'Cash-ito', sub: 'Enero 2027', title: 'Sea de los primeros en usar Cash-ito.', lead: 'El dinero cotidiano de su negocio, visible y claro. Le avisaremos el día del lanzamiento.', status: 'Lanzamiento · enero 2027', cta: 'Avisarme del lanzamiento', done: 'Le escribiremos en cuanto Cash-ito esté disponible.' },
-      cursos: { label: 'Cursos', sub: '28 de noviembre', title: 'Reserve su lugar en la próxima generación.', lead: 'La generación actual tiene cupo completo. La siguiente inicia el 28 de noviembre; la lista de espera tiene prioridad de inscripción.', status: 'Próxima generación: 28 nov', cta: 'Unirme a la lista de espera', done: 'Quedó en la lista de espera. Recibirá la invitación de inscripción antes que el público general.' },
+      cursos: { label: 'Cursos', sub: 'Lista de espera', title: 'Reserve su lugar en la próxima generación.', lead: 'La generación actual tiene cupo completo. Anunciaremos pronto la fecha de la siguiente; la lista de espera tiene prioridad de inscripción.', status: 'Próxima generación: por anunciar', cta: 'Unirme a la lista de espera', done: 'Quedó en la lista de espera. Recibirá la invitación de inscripción antes que el público general.' },
     },
   },
   en: {
@@ -52,7 +49,7 @@ const COPY = {
     products: {
       allais: { label: 'AllAIs', sub: 'Early access', title: 'Request early access to AllAIs.', lead: 'One interface to work with the leading AI models. We will email you an invitation code.', status: 'Early access', cta: 'Request access', done: 'We will send your AllAIs invitation code to the email you provided.' },
       cashito: { label: 'Cash-ito', sub: 'January 2027', title: 'Be among the first to use Cash-ito.', lead: 'Your business’s everyday money, visible and clear. We will let you know on launch day.', status: 'Launch · January 2027', cta: 'Notify me at launch', done: 'We will write to you as soon as Cash-ito is available.' },
-      cursos: { label: 'Training', sub: 'November 28', title: 'Save your place in the next cohort.', lead: 'The current cohort is full. The next one starts on November 28; the waitlist gets priority enrollment.', status: 'Next cohort: Nov 28', cta: 'Join the waitlist', done: 'You are on the waitlist and will be invited to enroll before the general public.' },
+      cursos: { label: 'Training', sub: 'Waitlist', title: 'Save your place in the next cohort.', lead: 'The current cohort is full. We will announce the next start date soon; the waitlist gets priority enrollment.', status: 'Next cohort: to be announced', cta: 'Join the waitlist', done: 'You are on the waitlist and will be invited to enroll before the general public.' },
     },
   },
 }
@@ -83,13 +80,13 @@ export default function InterestForm() {
     }
     setState('sending')
     try {
-      if (!ENDPOINT) throw new Error('VITE_INTEREST_FORM_ENDPOINT no configurado')
+      if (!INTEREST_ENDPOINT) throw new Error('VITE_INTEREST_FORM_ENDPOINT no configurado')
       // text/plain evita la verificación CORS previa que Apps Script no responde
-      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      const res = await fetch(INTEREST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
       const data = await res.json()
       if (!data.ok) throw new Error(data.error)
       setState('done')
-      window.gtag?.('event', 'generate_lead', { origen })
+      track('generate_lead', { origen })
     } catch {
       setState('error')
     }
@@ -117,7 +114,7 @@ export default function InterestForm() {
               <button type="button" className="interest-ghost" onClick={() => setState('idle')}>{t.again}</button>
             </div>
           ) : (
-            <form onSubmit={onSubmit} noValidate={false}>
+            <form data-form="interes" onSubmit={onSubmit} noValidate={false}>
               <fieldset>
                 <legend>{t.legend}</legend>
                 <div className="interest-options" role="radiogroup">

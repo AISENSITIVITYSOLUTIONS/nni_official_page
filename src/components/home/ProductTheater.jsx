@@ -184,6 +184,8 @@ export default function ProductTheater({ items, labels }) {
                   aria-selected={i === active}
                   className={i === active ? 'is-on' : ''}
                   onClick={() => jump(i)}
+                  data-track="demo_play"
+                  data-item={it.name}
                 >
                   <span>{String(i + 1).padStart(2, '0')}</span> {it.name}
                 </button>

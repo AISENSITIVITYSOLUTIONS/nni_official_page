@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useLanguage } from '../../i18n/language'
 import NniBadge from '../brand/NniBadge'
+import WhatsAppButton from '../whatsapp/WhatsAppButton'
+import RouteTracker from '../analytics/RouteTracker'
 
 const navItems = [
   { to: '/', label: { es: 'Inicio', en: 'Home' } },
@@ -96,6 +98,8 @@ export default function Layout({ children }) {
       </header>
 
       <main className="page-content">{children}</main>
+      <WhatsAppButton />
+      <RouteTracker />
     </div>
   )
 }
