@@ -1459,3 +1459,30 @@ p {
     margin-top: 16px;
   }
 }
+
+/* Formulario de contacto conectado a la hoja de solicitudes */
+.contact-form select {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid rgba(108, 150, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(8, 9, 12, 0.52);
+  font: inherit;
+  font-size: 16px;
+}
+.contact-form select option { color: #111827; }
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-form select:focus-visible { border-color: #8fb0ff; box-shadow: 0 0 0 3px rgba(61, 107, 255, 0.35); }
+.contact-optional { color: rgba(255, 255, 255, 0.55); font-weight: 500; }
+.contact-form label.contact-consent { display: flex; align-items: flex-start; gap: 10px; }
+.contact-consent input { width: 20px; min-height: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: #3d6bff; }
+.contact-consent small { color: rgba(255, 255, 255, 0.75); font-size: 14px; line-height: 1.5; }
+.contact-consent a { color: #8fb0ff; }
+.contact-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-error { margin: 0; color: #f87171; }
+.contact-done p { color: rgba(255, 255, 255, 0.8); margin: 0; }
+.contact-form button[disabled] { opacity: 0.6; cursor: progress; }
+@media (max-width: 640px) { .contact-form .form-row { grid-template-columns: minmax(0, 1fr); } }

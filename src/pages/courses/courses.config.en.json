@@ -113,7 +113,7 @@
       "targetId": "n-plan"
     },
     "secondaryCta": {
-      "label": "Cohort full · Join the waitlist (November 28)",
+      "label": "Cohort full · Join the waitlist",
       "href": "/interes?origen=cursos",
       "action": "navigate"
     },

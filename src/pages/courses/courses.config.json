@@ -113,7 +113,7 @@
       "targetId": "n-plan"
     },
     "secondaryCta": {
-      "label": "Cupo completo · Unirme a la lista de espera (28 de noviembre)",
+      "label": "Cupo completo · Unirme a la lista de espera",
       "href": "/interes?origen=cursos",
       "action": "navigate"
     },

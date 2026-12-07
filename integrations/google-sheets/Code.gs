@@ -4,8 +4,13 @@
  * Implementar → Nueva implementación → Aplicación web
  *   Ejecutar como: Yo · Quién tiene acceso: Cualquier persona.
  * Copiar la URL /exec en VITE_INTEREST_FORM_ENDPOINT (archivo .env del sitio).
+ *
+ * Al actualizar este código: Implementar → Administrar implementaciones → editar (lápiz)
+ *   → Versión: Nueva versión → Implementar. Así la URL /exec no cambia.
+ * Columnas de la hoja (fila 1): fecha, origen, nombre, correo, institucion,
+ *   acepta_privacidad, pagina, idioma, interes, mensaje
  */
-const ORIGENES = ['allais', 'cashito', 'cursos'];
+const ORIGENES = ['allais', 'cashito', 'cursos', 'contacto', 'zia'];
 const AVISAR_A = 'fdealbam@nni.ai'; // dejar '' para no recibir correo por cada solicitud
 
 function doPost(e) {
@@ -23,12 +28,16 @@ function doPost(e) {
     const fila = [
       new Date(), origen, nombre, correo,
       String(d.institucion || '').trim().slice(0, 200),
-      'sí', String(d.pagina || '').slice(0, 300), String(d.idioma || 'es').slice(0, 5)
+      'sí', String(d.pagina || '').slice(0, 300), String(d.idioma || 'es').slice(0, 5),
+      String(d.interes || '').trim().slice(0, 120),
+      String(d.mensaje || '').trim().slice(0, 3000)
     ];
     SpreadsheetApp.getActive().getSheets()[0].appendRow(fila);
     if (AVISAR_A) {
       MailApp.sendEmail(AVISAR_A, 'Nueva solicitud · ' + origen + ' · ' + nombre,
-        'Origen: ' + origen + '\nNombre: ' + nombre + '\nCorreo: ' + correo + '\nInstitución: ' + fila[4]);
+        'Origen: ' + origen + '\nNombre: ' + nombre + '\nCorreo: ' + correo + '\nInstitución: ' + fila[4] +
+        (fila[8] ? '\nInterés: ' + fila[8] : '') + (fila[9] ? '\n\nMensaje:\n' + fila[9] : ''),
+        { replyTo: correo });
     }
     return json_({ ok: true });
   } catch (err) {
