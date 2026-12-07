@@ -1,6 +1,6 @@
 // Medición de nni.ai: Google Analytics 4 y, opcionalmente, Meta Pixel.
 // Los IDs son públicos (viajan en el JS del sitio). .env permite sustituirlos sin tocar código.
-export const GA_ID = import.meta.env.VITE_GA_ID || ''
+export const GA_ID = import.meta.env.VITE_GA_ID || 'G-2T9YBVZW8W'
 export const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || ''
 
 // Número de WhatsApp comercial (formato internacional, sin + ni espacios).
