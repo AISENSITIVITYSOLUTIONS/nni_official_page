@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ExternalLink, FileText, Volume2, VolumeX } from 'lucide-react'
-import { drawFaceMesh, initFp3d } from '../utils/fp3d'
+import { initFp3d } from '../utils/fp3d'
 import { useLanguage } from '../i18n/language'
 import ProductFlipCard from '../components/products/ProductFlipCard'
 import DataIntelligence from '../components/products/DataIntelligence'
@@ -22,8 +22,8 @@ const productCopy = {
       'FaceR es la experiencia insignia de NNI para seguridad institucional: identidad documental, reconocimiento facial, QR seguro y trazabilidad de accesos en una narrativa visual clara, confiable y lista para demostración.',
     featuredMetrics: ['Identidad documental', 'Biometría facial', 'QR seguro', 'Trazabilidad'],
     featuredCta: 'Ver producto estrella',
-    panelTitle: 'Acceso seguro con identidad verificable',
-    panelSmall: 'Video demostrativo integrado en la ficha de producto.',
+    panelTitle: 'Reloj Checador Inteligente',
+    panelSmall: 'Documento, rostro y código QR: del teléfono del trabajador al panel de Recursos Humanos.',
     soundOn: 'Sonido activado',
     soundOff: 'Activar sonido',
     solution: 'Solución',
@@ -45,8 +45,8 @@ const productCopy = {
       'FaceR is NNI’s flagship experience for institutional security: document identity, facial recognition, secure QR and access traceability in a clear, trustworthy and demo-ready visual narrative.',
     featuredMetrics: ['Document identity', 'Facial biometrics', 'Secure QR', 'Traceability'],
     featuredCta: 'View featured product',
-    panelTitle: 'Secure access with verifiable identity',
-    panelSmall: 'Demo video integrated into the product card.',
+    panelTitle: 'Smart Time Clock',
+    panelSmall: 'Document, face and QR code: from the worker’s phone to the HR dashboard. Video in Spanish.',
     soundOn: 'Sound on',
     soundOff: 'Turn sound on',
     solution: 'Solution',
@@ -64,7 +64,6 @@ export default function Products() {
   const { language } = useLanguage()
   const copy = productCopy[language]
   const featuredPanelRef = useRef(null)
-  const faceMeshRef = useRef(null)
   const videoRef = useRef(null)
   const [soundEnabled, setSoundEnabled] = useState(false)
   const { hash } = useLocation()
@@ -76,11 +75,7 @@ export default function Products() {
 
   useEffect(() => {
     const panel = initFp3d(featuredPanelRef.current, { maxTilt: 7, glareMax: 0.42 })
-    const mesh = drawFaceMesh(faceMeshRef.current, { accent: '#94f2ff' })
-    return () => {
-      panel.destroy()
-      mesh.destroy()
-    }
+    return () => panel.destroy()
   }, [])
 
   const toggleSound = () => {
@@ -135,16 +130,15 @@ export default function Products() {
               <div className="facer-video-shell">
                 <video
                   ref={videoRef}
-                  src="/videos/facer-product-demo.mp4"
-                  poster="/favicon.svg"
+                  src="/videos/facer-reloj-checador.mp4"
+                  poster="/videos/facer-reloj-checador.webp"
+                  aria-label={copy.panelTitle}
                   muted={!soundEnabled}
                   loop
                   playsInline
                   autoPlay
                   preload="metadata"
                 />
-                <canvas ref={faceMeshRef} aria-hidden="true" />
-                <div className="facer-video-shade" />
               </div>
               <div className="facer-panel-copy">
                 <span>FaceR</span>

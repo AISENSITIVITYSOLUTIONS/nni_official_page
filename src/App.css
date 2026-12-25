@@ -518,55 +518,31 @@ p {
 }
 
 .facer-panel-inner {
-  position: absolute;
-  inset: 24px;
+  position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(150px, 0.62fr) minmax(0, 1fr);
   gap: 20px;
-  align-items: center;
+  align-content: center;
+  height: 100%;
+  padding: 24px;
   transform: translateZ(44px);
 }
 
 .facer-video-shell {
-  position: relative;
-  width: min(100%, 210px);
-  aspect-ratio: 9 / 16;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid rgba(108, 150, 255, 0.22);
-  border-radius: 18px;
+  border-radius: 14px;
   background: #020817;
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
 }
 
-.facer-video-shell video,
-.facer-video-shell canvas,
-.facer-video-shade {
-  position: absolute;
-  inset: 0;
+.facer-video-shell video {
+  display: block;
   width: 100%;
   height: 100%;
-}
-
-.facer-video-shell video {
   object-fit: cover;
-  opacity: 0.76;
-  filter: saturate(1.04) contrast(1.06);
-}
-
-.facer-video-shell canvas {
-  z-index: 2;
-  opacity: 0.72;
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-
-.facer-video-shade {
-  z-index: 3;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(8, 9, 12, 0.06), rgba(8, 9, 12, 0.52)),
-    radial-gradient(circle at 50% 42%, transparent 0 34%, rgba(8, 9, 12, 0.28) 74%);
 }
 
 .facer-panel-copy {
@@ -584,7 +560,6 @@ p {
 }
 
 .facer-panel-copy strong {
-  max-width: 260px;
   font-size: clamp(1.3rem, 3vw, 2rem);
   line-height: 1.05;
 }
@@ -1253,22 +1228,8 @@ p {
   }
 
   .facer-panel-inner {
-    grid-template-columns: 1fr;
-    justify-items: center;
     gap: 14px;
-    inset: 18px;
-  }
-
-  .facer-video-shell {
-    width: min(100%, 180px);
-  }
-
-  .facer-panel-copy {
-    text-align: center;
-  }
-
-  .facer-panel-copy strong {
-    max-width: 300px;
+    padding: 16px;
   }
 }
 

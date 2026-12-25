@@ -14,9 +14,6 @@ export const FX_TEXT = {
       ['Renta del local', '−$8,000', 'Gastos fijos', 'out'],
       ['Cobro con tarjeta', '+$2,180', 'Ingresos', 'in'],
     ],
-    verifying: 'Verificando identidad',
-    verified: 'Identidad verificada',
-    checks: ['Documento', 'Rostro', 'QR seguro'],
     collected: 'Cobranza del mes',
     units: [
       ['Depto 101', 'Renta'],
@@ -66,9 +63,6 @@ export const FX_TEXT = {
       ['Store rent', '−$8,000', 'Fixed costs', 'out'],
       ['Card payment', '+$2,180', 'Income', 'in'],
     ],
-    verifying: 'Verifying identity',
-    verified: 'Identity verified',
-    checks: ['Document', 'Face', 'Secure QR'],
     collected: 'Collected this month',
     units: [
       ['Apt 101', 'Rent'],

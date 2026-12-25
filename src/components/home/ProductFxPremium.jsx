@@ -1,7 +1,7 @@
-import facerPhoto from '../../assets/facer-ia.jpg'
+import { useEffect, useRef } from 'react'
 import './ProductFxPremium.css'
 
-// Demostraciones premium: AllAIs (consola multimodelo), Cash-ito (tablero financiero) y FaceR (verificación facial).
+// Demostraciones premium: AllAIs (consola multimodelo), Cash-ito (tablero financiero) y FaceR (video del Reloj Checador Inteligente).
 const DOTS = ['#8fb0ff', '#4ade80', '#f0b45a', '#c4b5fd']
 const SCORES = [68, 74, 94, 61]
 
@@ -86,47 +86,36 @@ export function CashitoFx({ t }) {
   )
 }
 
-const LANDMARKS = [
-  [36, 52], [64, 52], [50, 70], [40, 86], [60, 86], [50, 104], [24, 50], [76, 50], [30, 80], [70, 80],
-]
+// El teatro se monta dos veces (escritorio y celular): el video solo carga y corre cuando está a la vista.
+export function FaceRFx() {
+  const ref = useRef(null)
 
-export function FaceRFx({ t }) {
+  useEffect(() => {
+    const video = ref.current
+    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {})
+        else video.pause()
+      },
+      { threshold: 0.35 },
+    )
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <div className="fx fx-facer">
-      <img src={facerPhoto} alt="" className="fr-photo" loading="lazy" decoding="async" />
-      <span className="fr-vignette" />
-      <div className="fr-target">
-        <span className="fr-corner c1" />
-        <span className="fr-corner c2" />
-        <span className="fr-corner c3" />
-        <span className="fr-corner c4" />
-        <svg viewBox="0 0 100 120" className="fr-mesh">
-          <polyline points="30,46 42,40 50,44 58,40 70,46" />
-          <polyline points="36,52 44,50 50,54 56,50 64,52" />
-          <polyline points="50,54 48,68 52,74" />
-          <polyline points="38,84 50,88 62,84" />
-          <polyline points="24,50 30,80 50,104 70,80 76,50" />
-          {LANDMARKS.map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r="1.6" style={{ '--i': i }} />
-          ))}
-        </svg>
-        <span className="fr-laser" />
-      </div>
-      <div className="fr-panel">
-        <span className="fr-status">
-          <i />
-          <b className="fr-s1">{t.verifying}</b>
-          <b className="fr-s2">✓ {t.verified}</b>
-        </span>
-        <span className="fr-bar">
-          <i />
-        </span>
-        {t.checks.map((c, i) => (
-          <span key={c} className="fr-check" style={{ '--i': i }}>
-            ✓ {c}
-          </span>
-        ))}
-      </div>
+      <video
+        ref={ref}
+        src="/videos/facer-reloj-checador.mp4"
+        poster="/videos/facer-reloj-checador.webp"
+        muted
+        loop
+        playsInline
+        preload="none"
+        tabIndex={-1}
+      />
     </div>
   )
 }
